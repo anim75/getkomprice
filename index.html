@@ -419,6 +419,23 @@ a{color:var(--b2)}
 .thi svg{fill:none;stroke:currentColor;stroke-width:1.6}
 #tq{width:100%}.filters .inp{height:40px;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;background:var(--soft)}
 .ctab th{white-space:nowrap}.ctab td{font-size:14px}
+
+/* home sections + catalogue */
+.hsec{padding-bottom:0}.kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--b2)}
+.sec h2{margin:2px 0 0}.sec{align-items:flex-end}
+.hstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hstats span{background:rgba(255,255,255,.08);border:1px solid rgba(191,217,203,.22);border-radius:999px;padding:6px 12px;font-size:14px}.hstats b{color:#ffc43d;font-family:Sora,sans-serif}
+:root[data-theme=light] .hstats span{background:#fff;border-color:var(--line)}:root[data-theme=light] .hstats b{color:#0a7d4f}
+.prail>*{flex:0 0 min(250px,72vw)}
+.svc5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}.svc5 .tile{min-height:110px;flex-direction:row;align-items:flex-end}.svc5 .tile b{font-size:19px;display:block}.svc5 .tile>span:last-child{font-size:22px}
+.cgrp{margin:30px 0 4px;font-size:clamp(22px,2.6vw,30px)}.cgrp:first-child{margin-top:6px}
+.ccat{padding:16px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.chead{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.chimg{position:relative;flex:none;width:96px;height:72px;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:#fff}.chimg svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6}
+.chimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.chimg img.bfb{inset:8%;width:84%;height:84%;object-fit:contain;background:#fff;border-radius:10px}
+.chtx{flex:1}.chtx h3{margin:0;font-size:20px}.chtx p{margin:2px 0 0;font-size:14px}.chact{display:flex;gap:8px;flex:none}
+@media (max-width:640px){.chead{flex-wrap:wrap}.chimg{width:72px;height:56px}.chact{width:100%}}
+@media (max-width:760px){.cchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.cchips .chip{flex:none}}
+.bnr .ph img.bfb{inset:auto;right:5%;top:10%;width:40%;height:62%;object-fit:contain;background:#fff;border-radius:18px;padding:8px}
 /* getkomprice brand logo */
 .logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
 .logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -508,7 +525,7 @@ const ICON={phones:'<rect x="17" y="6" width="30" height="52" rx="6"/><path d="M
 const icon=c=>`<svg viewBox="0 0 64 64">${ICON[c]}</svg>`;
 const photo=p=>p.img&&/^https:\/\//.test(p.img)?`<img data-web src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer">`:'';
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||!t.hasAttribute('data-web'))return;const alt=t.getAttribute('data-alt'),fb=t.getAttribute('data-fb');
-  if(alt){t.removeAttribute('data-alt');const cr=t.closest('.bnr')&&t.closest('.bnr').querySelector('.cr');if(cr){cr.textContent='Photo: '+(t.getAttribute('data-altby')||'');const pg=t.getAttribute('data-altpg')||'';if(/^https:\/\//.test(pg))cr.href=pg}t.src=alt}else if(fb){t.removeAttribute('data-fb');t.removeAttribute('data-web');t.src=fb;t.classList.add('isfb')}else{const cr=t.closest('.bnr')&&t.closest('.bnr').querySelector('.cr');if(cr)cr.remove();t.remove()}},true);
+  if(alt){t.removeAttribute('data-alt');const cr=t.closest('.bnr')&&t.closest('.bnr').querySelector('.cr');if(cr){cr.textContent='Photo: '+(t.getAttribute('data-altby')||'');const pg=t.getAttribute('data-altpg')||'';if(/^https:\/\//.test(pg))cr.href=pg}t.src=alt}else if(fb){t.removeAttribute('data-fb');if(/^data:/.test(fb)){t.removeAttribute('data-web');t.classList.add('isfb')}else{t.classList.add('bfb');const cr=t.closest('.bnr')&&t.closest('.bnr').querySelector('.cr');if(cr){cr.textContent='Photo: '+(t.getAttribute('data-fbby')||'shop listing');cr.removeAttribute('href')}}t.src=fb}else{const cr=t.closest('.bnr')&&t.closest('.bnr').querySelector('.cr');if(cr)cr.remove();t.remove()}},true);
 
 const RAW=[
  ['a56','Samsung','Galaxy A56 5G','8GB/256GB','phones',52999,{Display:'6.7" AMOLED 120Hz',Chip:'Exynos 1580',Battery:'5000 mAh'}],
@@ -824,6 +841,12 @@ function card(p){const lo=lowest(p),hi=highest(p),dr=drop7(p);return `<a class="
   <div style="margin-top:auto"><div class="price">${tk(lo)}</div><div class="mut">${p.listings.length} shops${hi>lo?` · save up to ${tk(hi-lo)}`:''}</div>${spark(p)}</div></a>`}
 function filtered(){const L=PRODUCTS.filter(p=>(!st.cat||p.cat===st.cat)&&(!st.brand||p.brand===st.brand)&&matches(p,st.q)&&(!st.off||p.listings.some(l=>l.official)));
   const by={low:(a,b)=>lowest(a)-lowest(b),high:(a,b)=>lowest(b)-lowest(a),save:(a,b)=>(highest(b)-lowest(b))-(highest(a)-lowest(a)),drop:(a,b)=>drop7(b)-drop7(a)};return L.sort(by[st.sort])}
+// Products page: category-wise catalogue (flat grid while searching or filtering)
+function catalogHTML(){const groups=[['Gadgets',CATS.filter(c=>!c.home&&!c.veh)],['Home appliances',CATS.filter(c=>c.home)],['Motorcycles',CATS.filter(c=>c.veh)]];
+  return groups.map(([g,L])=>`<h2 class="cgrp">${g}</h2>`+L.map(c=>{const saved=st.cat;st.cat=c.id;const P=filtered();st.cat=saved;if(!P.length)return '';const from=Math.min(...P.map(lowest));
+   return `<section class="ccat" id="cat-${c.id}"><div class="chead"><a class="chimg g-${c.id}" href="#c-${c.id}" aria-hidden="true" tabindex="-1">${icon(c.id)}${catImg(c.id)}</a><div class="chtx"><h3>${esc(c.n)} <span class="bn mut">${esc(c.bn)}</span></h3><p class="mut">${esc(BLINE[c.id]||'')} · ${P.length} items · from <b>${tk(from)}</b></p></div><div class="chact"><a class="btn o sm" href="#t-${c.id}">Table</a><a class="btn sm" href="#c-${c.id}">See all</a></div></div>
+   <div class="rail prail">${P.slice(0,10).map(card).join('')}</div></section>`}).join('')).join('')}
+const listHTML=()=>route().v==='products'&&!st.q&&!st.brand&&!st.off?catalogHTML():gridHTML();
 function gridHTML(){const L=filtered();return L.length?`<div class="grid">${L.map(card).join('')}</div>`:`<div class="empty">Nothing for “${esc(st.q)}” yet. Try “iPhone”, “gaming laptop” or “ANC”.</div>`}
 function offerCard(o){const sh=S[o.shop],left=endOf(o)-new Date(),d=Math.floor(left/DAY),h=Math.floor(left%DAY/36e5);
   const val=o.type==='mfs'?`${o.pct}% cashback`:o.type==='bank'?`${o.pct}% off`:o.type==='coupon'?(o.flat?tk(o.flat)+' off':o.pct+'% off'):o.type==='emi'?'0% EMI':'Sale';
@@ -841,10 +864,15 @@ const PEXELS={"power": {"id": "4812315", "by": "Evan Mahmud Shuvo", "page": "a-p
 const pexImg=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
 const commons=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=900',commonsPage=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f);
 const catPhoto=c=>{const u=BANNER_IMG[c]||PRODUCTS.find(p=>p.cat===c&&p.img)?.img;return u?`<img data-web src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''};
-function bannerHTML(c,big){const L=PRODUCTS.filter(p=>p.cat===c.id),from=L.length?Math.min(...L.map(lowest)):0,real=L.some(p=>p.real),o=OPEN_IMG[c.id],x=PEXELS[c.id];
-  const src=[x&&{u:pexImg(x.id),by:x.by+' · Pexels',pg:'https://www.pexels.com/photo/'+x.page+'/'},o&&{u:commons(o.f),by:o.by+' · Wikimedia Commons',pg:commonsPage(o.f)}].filter(Boolean),a=src[0],b=src[1];
-  return `<div class="bnr g-${c.id} ${big?'big':''}"><span class="ph" aria-hidden="true">${icon(c.id)}${a?`<img data-web src="${esc(a.u)}" ${b?`data-alt="${esc(b.u)}" data-altby="${esc(b.by)}" data-altpg="${esc(b.pg)}"`:''} alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>
-  <span class="tag">${real?'Real prices':'Price compare'} · ${L.length} items</span><b>${esc(c.n)} <span class="bn">${esc(c.bn)}</span></b><span class="ln">${esc(BLINE[c.id]||'')}</span>
+// every category photo: open-licence web photo → second open photo → a real shop listing photo → coloured icon tile
+const PEX2={phones:{id:'3721646',by:'Pexels contributor',page:'3721646'},ac:{id:'16592625',by:'Pexels contributor',page:'16592625'},fridge:{id:'8032016',by:'Pexels contributor',page:'8032016'},monitors:{id:'5710687',by:'Pexels contributor',page:'5710687'}};
+function catSrcs(id){const o=OPEN_IMG[id],x=PEXELS[id]||PEX2[id],sp=BANNER_IMG[id]||PRODUCTS.find(p=>p.cat===id&&p.img)?.img;
+  return [x&&{u:pexImg(x.id),by:x.by+' · Pexels',pg:'https://www.pexels.com/photo/'+x.page+'/'},o&&{u:commons(o.f),by:o.by+' · Wikimedia Commons',pg:commonsPage(o.f)},sp&&{u:sp,by:'shop listing',pg:''}].filter(Boolean)}
+function catImg(id,cls=''){const [a,b,f]=catSrcs(id);if(!a)return '';const fb=b&&f?f:null;
+  return `<img data-web class="${cls}" src="${esc(a.u)}" ${b?`data-alt="${esc(b.u)}" data-altby="${esc(b.by)}" data-altpg="${esc(b.pg)}"`:''} ${fb?`data-fb="${esc(fb.u)}" data-fbby="${esc(fb.by)}"`:''} alt="" loading="lazy" referrerpolicy="no-referrer">`}
+function bannerHTML(c,big){const L=PRODUCTS.filter(p=>p.cat===c.id),from=L.length?Math.min(...L.map(lowest)):0,real=L.some(p=>p.real),a=catSrcs(c.id)[0],top=L.length?[...L].sort((x,y)=>lowest(x)-lowest(y))[0]:null;
+  return `<div class="bnr g-${c.id} ${big?'big':''}"><span class="ph" aria-hidden="true">${icon(c.id)}${catImg(c.id)}</span>
+  <span class="tag">${real?'Real prices':'Price compare'} · ${L.length} items · ${new Set(L.flatMap(p=>p.listings.map(l=>l.sid))).size} shops</span><b>${esc(c.n)} <span class="bn">${esc(c.bn)}</span></b><span class="ln">${esc(BLINE[c.id]||'')}${top?` · cheapest: ${esc(top.title)} at ${esc(S[cheapest(top).sid].n)}`:''}</span>
   <span class="row">${from?`<span class="from">from <strong>${tk(from)}</strong></span>`:''}<a class="btn sm" href="#${big?'t-':'c-'}${c.id}">${big?'Table view':'Compare now'}</a></span>
   ${a?`<a class="cr" href="${esc(a.pg)}" target="_blank" rel="noopener">Photo: ${esc(a.by)}</a>`:''}</div>`}
 const FEAT=[...PRODUCTS].filter(p=>inStock(p).length>=5).sort((a,b)=>(highest(b)-lowest(b))/lowest(b)-(highest(a)-lowest(a))/lowest(a)).slice(0,6);
@@ -857,39 +885,35 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
   const brands=[...new Set(PRODUCTS.filter(p=>!st.cat||p.cat===st.cat).map(p=>p.brand))].sort();if(st.brand&&!brands.includes(st.brand))st.brand='';
   const prices=PRODUCTS.reduce((a,p)=>a+p.listings.length,0),avgSave=PRODUCTS.reduce((a,p)=>a+(highest(p)-lowest(p))/highest(p),0)/PRODUCTS.length;
   document.title=catalog?'All products — getkomprice':cat?`${cat.n} price in Bangladesh — getkomprice`:'getkomprice — compare gadget prices in Bangladesh';
+  const TOPD=[...PRODUCTS].filter(p=>inStock(p).length>=2).sort((a,b)=>(drop7(b)-drop7(a))||((highest(b)-lowest(b))/highest(b)-(highest(a)-lowest(a))/highest(a))).slice(0,8);
   app.innerHTML=`${!full?'':`<section class="band hero"><div class="wrap hgrid"><div><span class="pill"><span class="dot"></span>Scanning ${SHOPN} BD shops + ${SRCN} bike price sites</span>
    <h1>Stop overpaying. Phones to fridges to <em>bikes.</em></h1>
    <p class="lead">getkomprice checks the big gadget and appliance shops in Bangladesh so you don’t have to — cheapest price, real warranty, card deals and price history in one tap.</p>
-   <div class="hs"><button class="btn y" data-go="ask">Ask the AI</button><a class="btn w" href="#offers">See today’s deals</a></div></div>
+   <div class="hs"><a class="btn y" href="#products">Browse the catalogue</a><a class="btn w" href="#deals">Top deals</a></div>
+   <div class="hstats"><span><b>${PRODUCTS.length}</b> products</span><span><b>${CATS.length}</b> categories</span><span><b>${SHOPN}+${SRCN}</b> shops & sites</span><span><b>${Math.round(avgSave*100)}%</b> avg gap you can save</span></div></div>
    <div class="scan" id="scan">${scanCard()}</div></div></section>
-  <section class="band" style="padding-bottom:0"><div class="wrap stats4">
-   <div class="st"><b>${SHOPN}+${SRCN}</b><span>shops + bike price sites</span></div><div class="st"><b>${PRODUCTS.length}</b><span>products tracked</span></div>
-   <div class="st"><b>${(prices*DAYS/1000).toFixed(1)}k</b><span>price points stored</span></div><div class="st"><b>${Math.round(avgSave*100)}%</b><span>avg gap, cheapest vs priciest</span></div></div></section>
-  <section class="band" style="padding-bottom:0"><div class="wrap"><div class="sec"><h2>Every segment, one scan</h2><div class="ctl"><button class="btn o sm" data-bs="-1" aria-label="Previous banners">‹</button><button class="btn o sm" data-bs="1" aria-label="Next banners">›</button></div></div>
+  <section class="band hsec"><div class="wrap"><div class="sec"><div><span class="kick">01 · Top deals</span><h2>Biggest drops and gaps right now</h2></div><a href="#deals">All deals →</a></div>
+   <div class="rail prail">${TOPD.map(card).join('')}</div></div></section>
+  <section class="band hsec"><div class="wrap"><div class="sec"><div><span class="kick">02 · Categories</span><h2>Every segment, one scan</h2></div><div class="ctl"><button class="btn o sm" data-bs="-1" aria-label="Previous banners">‹</button><button class="btn o sm" data-bs="1" aria-label="Next banners">›</button></div></div>
    <div class="brail" id="brail">${CATS.map(c=>bannerHTML(c)).join('')}</div></div></section>
-  <section class="band" style="padding-bottom:0"><div class="wrap"><h2>Shop by vibe</h2>${[['Gadgets',CATS.filter(c=>!c.home&&!c.veh)],['Home appliances',CATS.filter(c=>c.home)],['Bikes',CATS.filter(c=>c.veh)]].map(([g,L],gi)=>`<h3 class="mut" style="margin:${gi?22:4}px 0 10px;font-size:15px">${g}</h3><div class="tiles">${L.map((c,i)=>`<a class="tile t${(i+gi*2)%4}" href="#c-${c.id}">${icon(c.id)}<span><b>${c.n}</b><small class="bn">${c.bn} · ${PRODUCTS.filter(p=>p.cat===c.id).length} items</small></span></a>`).join('')}</div>`).join('')}</div></section>
-  <section class="band" style="padding-bottom:0" id="ask"><div class="wrap ai"><div><span class="otype t-coupon">AI assistant</span><h2 style="margin-top:10px">Tell the AI your budget. It does the math.</h2>
+  <section class="band hsec"><div class="wrap"><div class="sec"><div><span class="kick">03 · Today’s offers</span><h2>Card, coupon and EMI deals</h2></div><a href="#offers">All offers →</a></div><div class="rail">${OFFERS.filter(o=>live(o)&&o.feat).concat(OFFERS.filter(o=>live(o)&&!o.feat)).slice(0,8).map(offerCard).join('')}</div></div></section>
+  <section class="band hsec" id="ask"><div class="wrap ai"><div><span class="kick">04 · Ask</span><h2 style="margin-top:6px">Tell us your budget. We do the math.</h2>
    <form id="aif"><input id="aiq" placeholder="e.g. inverter AC under 80k" aria-label="Ask getkomprice"><button class="btn p" type="submit">Ask</button></form>
-   <div class="sug">${['Best phone under 40k','Best bike under 3 lakh','1.5 ton inverter AC under 85k','Cheapest 30GB monthly data pack','Cheapest 5 lakh personal loan','Best buffet for 4 with UCB card','Which card for an iPhone?','Frost-free fridge under 70k','Rice cooker under 5k','Gaming laptop under 1.5 lakh','ভালো ক্যামেরা ফোন ৬০ হাজারের মধ্যে'].map(s=>`<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
-   <div class="ans" id="ans"><div class="who">getkomprice</div><div class="txt mut">Ask anything — budget, brand, “is now a good time to buy?”. I’ll pick from live-tracked prices (demo data for now).</div><div class="picks"></div></div></div></section>
-  <section class="band" style="padding-bottom:0"><div class="wrap tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))"><a class="tile t1" href="#money" style="min-height:150px"><span><b style="font-size:24px">Compare bank loans</b><small>Personal, gadget, car & home · ${BANKS.length} banks · true total cost</small></span><span class="btn y sm" style="align-self:flex-start">Open loan calculator</span></a>
-   <a class="tile t2" href="#buffet" style="min-height:150px"><span><b style="font-size:24px">Card buffet deals</b><small>${BUF.length} buy-1-get-more offers · ${Object.keys(HOT).length} hotels</small></span><span class="btn sm" style="align-self:flex-start">Plan a buffet</span></a>
-   <a class="tile t0" href="#telco" style="min-height:150px"><span><b style="font-size:24px">Data packs by ৳/GB</b><small>GP, Robi, Airtel, Banglalink, Teletalk · ${PACKS.length} packs</small></span><span class="btn y sm" style="align-self:flex-start">Find cheapest data</span></a>
-   <a class="tile t3" href="#cards" style="min-height:150px"><span><b style="font-size:24px">Credit cards & card deals</b><small>${CARDS.length} cards · fees, interest, lounges and live shop discounts</small></span><span class="btn y sm" style="align-self:flex-start">Find my card</span></a>
-   <a class="tile t1" href="#bikes" style="min-height:150px"><span><b style="font-size:24px">Bike vs bike</b><small>${bikeList().length} motorcycles · real prices from ${SRCN} BD bike sites</small></span><span class="btn y sm" style="align-self:flex-start">Compare bikes</span></a></div></section>`}
-  <section class="band"><div class="wrap">
-   ${cat?`<div class="crumb"><a href="#">Home</a> / ${cat.n}</div>${bannerHTML(cat,1)}<h1 style="font-size:clamp(30px,4vw,44px)">${cat.n} price in Bangladesh <span class="bn mut" style="font-size:.5em">${cat.bn}</span></h1><div class="sug">${CATS.map(c=>`<a class="chip ${c.id===st.cat?'on':''}" href="#c-${c.id}">${c.n}</a>`).join('')}</div><div class="hs" style="margin-top:12px"><a class="btn" href="#t-${st.cat}">Table view: every ${esc(cat.n.toLowerCase())} side by side</a>${st.cat==='bikes'?'<a class="btn p" href="#bikes">Bike vs bike →</a>':''}</div>`:catalog?`<h1 style="font-size:clamp(30px,4vw,46px)">All products</h1><p class="mut" style="margin-top:-4px">${PRODUCTS.length} products across ${CATS.length} segments. Pick a segment or filter below.</p><div class="sug" style="margin:0 0 18px">${CATS.map(c=>`<a class="chip" href="#c-${c.id}">${esc(c.n)}</a>`).join('')}</div><div class="brail" id="brail">${CATS.map(c=>bannerHTML(c)).join('')}</div>`:'<h2>Everything we track</h2>'}
+   <div class="sug">${['Best phone under 40k','Best bike under 3 lakh','1.5 ton inverter AC under 85k','Frost-free fridge under 70k','Gaming laptop under 1.5 lakh','ভালো ক্যামেরা ফোন ৬০ হাজারের মধ্যে'].map(s=>`<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
+   <div class="ans" id="ans"><div class="who">getkomprice</div><div class="txt mut">Ask anything — budget, brand, “is now a good time to buy?”. I’ll pick from tracked prices.</div><div class="picks"></div></div></div></section>
+  <section class="band hsec"><div class="wrap"><div class="sec"><div><span class="kick">05 · Save more</span><h2>Beyond gadgets</h2></div><a href="#services">All services →</a></div><div class="svc5">
+   ${[['money','Bank loans',`${BANKS.length} banks · true total cost`,'t0'],['cards','Credit cards',`${CARDS.length} cards · fees & perks`,'t3'],['telco','Data packs','Cheapest ৳ per GB','t2'],['buffet','Buffet offers',`${BUF.length} card deals`,'t1'],['bikes','Bike vs bike',`${bikeList().length} motorcycles`,'t0']].map(([h,t,d,k])=>`<a class="tile ${k}" href="#${h}"><span><b>${t}</b><small>${d}</small></span><span aria-hidden="true">→</span></a>`).join('')}</div></div></section>
+  <section class="band hsec"><div class="wrap"><div class="sec"><div><span class="kick">06 · Buying guides</span><h2>Read before you buy</h2></div><a href="#guides">All ${ARTICLES.length} guides →</a></div><div class="agrid">${ARTICLES.slice(0,4).map(acard).join('')}</div></div></section>`}
+  ${full?'':`<section class="band"><div class="wrap">
+   ${cat?`<div class="crumb"><a href="#">Home</a> / ${cat.n}</div>${bannerHTML(cat,1)}<h1 style="font-size:clamp(30px,4vw,44px)">${cat.n} price in Bangladesh <span class="bn mut" style="font-size:.5em">${cat.bn}</span></h1><div class="sug">${CATS.map(c=>`<a class="chip ${c.id===st.cat?'on':''}" href="#c-${c.id}">${c.n}</a>`).join('')}</div><div class="hs" style="margin-top:12px"><a class="btn" href="#t-${st.cat}">Table view: every ${esc(cat.n.toLowerCase())} side by side</a>${st.cat==='bikes'?'<a class="btn p" href="#bikes">Bike vs bike →</a>':''}</div>`:catalog?`<h1 style="font-size:clamp(30px,4vw,46px)">All products</h1><p class="mut" style="margin-top:-4px">${PRODUCTS.length} products across ${CATS.length} segments. Pick a segment or filter below.</p><div class="sug cchips" style="margin:0 0 18px">${CATS.map(c=>`<button type="button" class="chip" data-go="cat-${c.id}">${esc(c.n)}</button>`).join('')}</div>`:'<h2>Everything we track</h2>'}
    <div class="filters"><select id="fbrand" aria-label="Brand"><option value="">All brands</option>${brands.map(b=>`<option ${b===st.brand?'selected':''}>${b}</option>`).join('')}</select>
     <select id="fsort" aria-label="Sort"><option value="low">Cheapest first</option><option value="high">Priciest first</option><option value="save">Biggest gap between shops</option><option value="drop">Biggest drop this week</option></select>
     <label class="tg"><input type="checkbox" id="foff" ${st.off?'checked':''}> Official warranty only</label></div>
-   <div id="grid">${gridHTML()}</div></div></section>
-  ${!full?'':`<section class="band" style="padding-bottom:0"><div class="wrap"><div class="sec"><h2>Buying guides</h2><a href="#guides">All ${ARTICLES.length} guides →</a></div><div class="agrid">${ARTICLES.slice(0,4).map(acard).join('')}</div></div></section>`}
-  ${!full?'':`<section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec"><h2>Deals that slap</h2><a href="#offers">All deals →</a></div><div class="rail">${OFFERS.filter(o=>live(o)&&o.feat).concat(OFFERS.filter(o=>live(o)&&!o.feat)).slice(0,8).map(offerCard).join('')}</div></div></section>`}`;
-  $('#fsort').value=st.sort;
-  $('#fbrand').onchange=e=>{st.brand=e.target.value;$('#grid').innerHTML=gridHTML()};
-  $('#fsort').onchange=e=>{st.sort=e.target.value;$('#grid').innerHTML=gridHTML()};
-  $('#foff').onchange=e=>{st.off=e.target.checked;$('#grid').innerHTML=gridHTML()};
-  if(catalog)railDots();
+   <div id="grid">${listHTML()}</div></div></section>`}`;
+  if(!full){$('#fsort').value=st.sort;
+  $('#fbrand').onchange=e=>{st.brand=e.target.value;$('#grid').innerHTML=listHTML()};
+  $('#fsort').onchange=e=>{st.sort=e.target.value;$('#grid').innerHTML=listHTML()};
+  $('#foff').onchange=e=>{st.off=e.target.checked;$('#grid').innerHTML=listHTML()}}
   if(full){const sc=$('#scan'),DUR=4500;let paused=false;
    const grow=()=>{const fs=[...sc.querySelectorAll('.srow .fl')];fs.forEach(f=>{f.dataset.w=f.style.width;f.style.width='0%'});requestAnimationFrame(()=>requestAnimationFrame(()=>fs.forEach(f=>f.style.width=f.dataset.w)))};
    const show=(i,dir)=>{st.feat=(i+FEAT.length)%FEAT.length;sc.innerHTML=scanCard();const b=sc.querySelector('.sbody');if(!RM&&b){b.classList.add(dir<0?'in-l':'in-r');grow()}sc.querySelector('.sprog i')?.style.setProperty('--dur',DUR+'ms')};
@@ -902,7 +926,7 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
    show(st.feat,1);restart();
    railDots();
    app.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{const r=$('#brail');r.scrollBy({left:+b.dataset.bs*(r.children[0]?.getBoundingClientRect().width+16||r.clientWidth),behavior:RM?'auto':'smooth'})});
-   $('#aif').onsubmit=e=>{e.preventDefault();askAI($('#aiq').value)};
+   $('#aif').onsubmit=e=>{e.preventDefault();askAI($('#aiq').value)};railDots();
    app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#aiq').value=b.dataset.q;askAI(b.dataset.q)})}}
 
 let curP=null;
@@ -1387,7 +1411,7 @@ function render(){checkHits();navs();const r=route();if(r.v!=='p'){ro.disconnect
   if(r.v==='home')home();else if(r.v==='c')home(r.id);else if(r.v==='p')product(r.id);else if(r.v==='offers')offersView();else if(r.v==='alerts')alertsView();else if(r.v==='shops')shopsView();else if(r.v==='money')moneyView();else if(r.v==='cards')cardsView();else if(r.v==='buffet')buffetView();else if(r.v==='telco')telcoView();else if(r.v==='bikes')bikesView();else if(r.v==='t')tableView(r.id);else if(r.v==='products')home(undefined,true);else if(r.v==='deals')dealsView();else if(r.v==='services')servicesView();else if(r.v==='guides')guidesView();else if(r.v==='a')articleView(r.id);else if(r.v==='how'){howView();if(r.id!=='how')setTimeout(()=>document.getElementById(r.id)?.scrollIntoView(),0)}else home()}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const el=document.getElementById(g.dataset.go);el?.scrollIntoView({behavior:RM?'auto':'smooth'});(g.dataset.go==='ask'?$('#aiq'):$('#at'))?.focus({preventScroll:true})});
-$('#q').addEventListener('input',e=>{st.q=e.target.value.trim();const r=route().v;if(r!=='home'&&r!=='c'){location.hash='';return}const g=$('#grid');if(g)g.innerHTML=gridHTML()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim();const r=route().v;if(r!=='products'&&r!=='c'){location.hash='products';return}const g=$('#grid');if(g)g.innerHTML=listHTML()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')$('#grid')?.scrollIntoView({behavior:RM?'auto':'smooth'})});
 document.addEventListener('click',e=>{if(e.target.closest('[data-wallet]'))walletModal()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(err){b.textContent='Select & copy'}setTimeout(()=>{b.textContent='Copy'},1600)});
