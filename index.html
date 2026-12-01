@@ -459,6 +459,40 @@ nav.bot a.nai.on{background:transparent!important}nav.bot a.nai.on svg{backgroun
 @media(max-width:1150px){body{padding-bottom:96px}}
 #aiq{height:48px;border-radius:999px;padding:0 18px;border:1.5px solid var(--line);background:var(--soft);font-size:16px;min-width:0}@media(max-width:900px){#aiq{flex:none;width:100%}}
 @media(min-width:700px) and (max-width:1150px){nav.bot{left:50%;right:auto;transform:translateX(-50%);width:min(560px,92vw)}}
+
+/* AI page — minimal, animated */
+.aipg{position:relative;min-height:calc(100vh - 120px);display:grid;place-items:center;padding:40px 16px 120px;overflow:hidden}
+.aiorb{position:absolute;inset:0;pointer-events:none;filter:blur(60px);opacity:.55}
+.aiorb i{position:absolute;width:42vmax;height:42vmax;border-radius:50%;animation:aiFloat 14s ease-in-out infinite}
+.aiorb i:nth-child(1){background:#2fd08a;left:-10vmax;top:-12vmax}
+.aiorb i:nth-child(2){background:#ffc43d;right:-14vmax;top:10%;animation-delay:-5s;animation-duration:17s;opacity:.7}
+.aiorb i:nth-child(3){background:#6fb08f;left:20%;bottom:-20vmax;animation-delay:-9s;animation-duration:20s}
+:root[data-theme=light] .aiorb{opacity:.28}
+@keyframes aiFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vmax,4vmax) scale(1.12)}66%{transform:translate(-4vmax,6vmax) scale(.92)}}
+.aibox{position:relative;width:min(680px,100%);text-align:center}
+.aispark{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--grad);box-shadow:0 12px 34px rgba(10,125,79,.35);animation:aiPulse 2.6s ease-in-out infinite}
+.aispark svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round;animation:aiSpin 8s linear infinite}
+@keyframes aiPulse{0%,100%{transform:translateY(0);box-shadow:0 12px 34px rgba(10,125,79,.35)}50%{transform:translateY(-6px);box-shadow:0 20px 44px rgba(10,125,79,.5)}}
+@keyframes aiSpin{0%,80%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.aih{font-size:clamp(34px,6vw,58px);margin:18px 0 22px;letter-spacing:-.03em;animation:aiUp .6s both}
+.aih em{font-style:normal;background-image:linear-gradient(90deg,#0a7d4f,#2fd08a,#ffc43d,#0a7d4f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:aiShine 6s linear infinite}
+@keyframes aiShine{to{background-position:300% 0}}
+.aiform{position:relative;display:flex;align-items:center;padding:6px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 16px 44px rgba(16,35,26,.12);animation:aiUp .6s .1s both;transition:border-color .2s,box-shadow .2s}
+.aiform::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a,0deg),#0a7d4f,#2fd08a,#ffc43d,#0a7d4f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;animation:aiRing 3s linear infinite}
+.aiform:focus-within::before{opacity:1}.aiform:focus-within{border-color:transparent}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes aiRing{to{--a:360deg}}
+.aiform input{flex:1;min-width:0;height:54px;border:0;background:transparent;padding:0 20px;font-size:18px;color:var(--ink);outline:none;box-shadow:none!important}
+.aiph{position:absolute;left:26px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:18px;pointer-events:none;white-space:nowrap;overflow:hidden;max-width:calc(100% - 100px)}
+.aiph::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-3px;background:var(--b2);animation:aiBlink 1s steps(1) infinite}
+.aiph:empty::after{display:none}@keyframes aiBlink{50%{opacity:0}}
+.aiform button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--grad);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.aiform button:hover{transform:scale(1.06)}.aiform button svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.aisug{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.aisug .chip{animation:aiUp .5s both;animation-delay:calc(.25s + var(--d))}
+@keyframes aiUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.aians{margin-top:22px;text-align:left}.aians[hidden]{display:none!important}
+.aiform #aiq{flex:1 1 auto;width:auto;min-width:0;height:54px;border:0;background:transparent;border-radius:999px;padding:0 20px;font-size:18px}.aians.in{animation:aiUp .45s both}
+@media (prefers-reduced-motion:reduce){.aiorb i,.aispark,.aispark svg,.aih em,.aiform::before,.aisug .chip,.aih,.aiform,.aians.in{animation:none!important}}
 /* getkomprice brand logo */
 .logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
 .logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -855,7 +889,7 @@ const st={q:'',cat:'',brand:'',sort:'low',off:false,offers:'all',oshop:'',range:
 const app=$('#app');
 function route(){const h=location.hash.slice(1);if(!h)return{v:'home'};if(h==='how'||h.startsWith('how-'))return{v:'how',id:h};if(h==='guides')return{v:'guides'};if(h==='ai')return{v:'ai'};if(h.startsWith('a-'))return{v:'a',id:h.slice(2)};if(h.startsWith('t-'))return{v:'t',id:h.slice(2)};if(h.startsWith('p-'))return{v:'p',id:h.slice(2)};if(h.startsWith('c-'))return{v:'c',id:h.slice(2)};return{v:h}}
 function navs(){const wb=$('#wbtn');if(wb)wb.textContent=wEmpty()?'My wallet':'Wallet · '+wCount();const r=route().v,n=alerts.filter(a=>a.hitAt&&a.active).length;const L=[['products','Products','Products'],['','Home','Home'],['deals','Best deals','Deals'],['shops','Shops','Shops'],['services','Services','Services'],['offers','Today’s offer','Offers']];
-  const SV=['money','cards','buffet','telco','bikes','alerts','t','how','guides','a','ai'],on=k=>r===k||(k===''&&['home','p','c'].includes(r))||(k==='services'&&SV.includes(r));
+  const SV=['money','cards','buffet','telco','bikes','alerts','t','how','guides','a'],on=k=>r===k||(k===''&&['home','p','c'].includes(r))||(k==='services'&&SV.includes(r));
   $('#ntop').innerHTML=L.map(([k,t])=>`<a href="#${k}" class="${on(k)?'on':''}" ${on(k)?'aria-current="page"':''}>${t}</a>`).join('');
   const BI={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',products:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',deals:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',offers:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-4-5.5-1.5S9.5 8 12 8zm0 0c1.5-3 5-4 5.5-1.5S14.5 8 12 8z"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'};
   const BL=[['','Home','home'],['products','Products','products'],['deals','Deals','deals'],['offers','Offers','offers'],['ai','AI','ai']],bon=k=>k===''?['home','p','c'].includes(r):r===k;
@@ -1414,13 +1448,22 @@ const artImg=(a,w,cls)=>`<img class="${cls||''}" data-web src="${pxl(a.img[0],w)
 const aDate=d=>new Date(d+'T00:00:00+06:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 function acard(a){return `<a class="acard" href="#a-${a.id}"><figure class="afig">${artImg(a,640)}<span class="atag">${esc(a.tag)}</span></figure><div class="abody"><span class="acat">${esc((C[a.cat]||{}).n||a.tag)}</span><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p><span class="ameta">${a.min} min read · ${aDate(a.date)}</span></div></a>`}
 const st7={cat:''};
-function aiView(){document.title='Ask the AI — getkomprice';
-  app.innerHTML=`<section class="band"><div class="wrap"><div class="thead g-phones"><span class="thi"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><div><h1>Ask the AI</h1><p>Tell it your budget and what you need. It picks from ${PRODUCTS.length} tracked products across ${SHOPN} shops.</p></div></div>
-  <div class="ai" style="margin-top:8px"><div><form id="aif"><input id="aiq" placeholder="e.g. inverter AC under 80k" aria-label="Ask getkomprice"><button class="btn p" type="submit">Ask</button></form>
-   <div class="sug">${['Best phone under 40k','Best bike under 3 lakh','1.5 ton inverter AC under 85k','Frost-free fridge under 70k','Gaming laptop under 1.5 lakh','Rice cooker under 5k','Which card for an iPhone?','Cheapest 30GB monthly data pack','ভালো ক্যামেরা ফোন ৬০ হাজারের মধ্যে'].map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
-   <div class="ans" id="ans"><div class="who">getkomprice</div><div class="txt mut">Ask anything — budget, brand, “is now a good time to buy?”. I’ll pick from tracked prices.</div><div class="picks"></div></div></div></div></section>`;
-  $('#aif').onsubmit=e=>{e.preventDefault();askAI($('#aiq').value)};
-  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#aiq').value=b.dataset.q;askAI(b.dataset.q)})}
+function aiView(){document.title='Ask AI — getkomprice';
+  const SUG=['Best phone under 40k','1.5 ton inverter AC','Frost-free fridge under 70k','Gaming laptop under 1.5 lakh','Best bike under 3 lakh','ভালো ক্যামেরা ফোন'];
+  app.innerHTML=`<section class="aipg"><div class="aiorb" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div class="aibox"><span class="aispark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+   <h1 class="aih">Ask <em>anything</em></h1>
+   <form id="aif" class="aiform"><input id="aiq" autocomplete="off" aria-label="Ask getkomprice" placeholder=" "><span class="aiph" id="aiph" aria-hidden="true"></span><button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+   <div class="aisug">${SUG.map((q,i)=>`<button class="chip" style="--d:${i*70}ms" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+   <div class="ans aians" id="ans" hidden></div></div></section>`;
+  const inp=$('#aiq'),ph=$('#aiph'),ask=q=>{const a=$('#ans');a.hidden=false;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');askAI(q)};
+  $('#aif').onsubmit=e=>{e.preventDefault();if(inp.value.trim())ask(inp.value)};
+  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.q;ph.textContent='';ask(b.dataset.q)});
+  // typewriter placeholder
+  let k=0,c=0,del=false;clearTimeout(aiView.t);const tick=()=>{if(!document.body.contains(ph))return;if(inp.value||document.activeElement===inp){ph.textContent='';aiView.t=setTimeout(tick,400);return}
+   const w=SUG[k%SUG.length];c+=del?-1:1;ph.textContent=w.slice(0,c);let d=del?28:60;if(!del&&c>=w.length){del=true;d=1400}else if(del&&c<=0){del=false;k++;d=300}aiView.t=setTimeout(tick,d)};
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tick();else ph.textContent=SUG[0];
+  inp.addEventListener('input',()=>{ph.textContent=''});}
 function guidesView(){document.title='Buying guides — getkomprice';const cats=[...new Set(ARTICLES.map(a=>a.cat))],L=ARTICLES.filter(a=>!st7.cat||a.cat===st7.cat);
   app.innerHTML=`<section class="band hero" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap"><span class="pill"><span class="dot"></span>${ARTICLES.length} guides</span><h1>Buying guides, <em>no jargon.</em></h1><p class="lead" style="margin:0">Short, practical guides to help you pick the right product — then compare its price across every shop.</p></div></section>
   <section class="band"><div class="wrap"><div class="sug" style="margin:0 0 18px"><button class="chip ${!st7.cat?'on':''}" data-gc="">All</button>${cats.map(c=>`<button class="chip ${st7.cat===c?'on':''}" data-gc="${c}">${esc((C[c]||{}).n||c)}</button>`).join('')}</div>
