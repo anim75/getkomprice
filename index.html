@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>getkomprice price compare</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><rect x='1' y='2' width='7' height='27' rx='3.5' fill='%23bfd9cb'/><rect x='11.5' y='11' width='7' height='18' rx='3.5' fill='%236fb08f'/><circle cx='25.5' cy='10.5' r='3.6' fill='%23ffc43d'/><rect x='22' y='17' width='7' height='12' rx='3.5' fill='%230a7d4f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -339,13 +340,20 @@ header{padding-left:clamp(10px,2vw,32px);padding-right:clamp(10px,2vw,32px)}
 img.isfb{object-fit:cover}
 @media(max-width:600px){.atext{font-size:16px}.abody{padding:14px}.abody h3{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.acard,.afig img{transition:none}.acard:hover{transform:none}.acard:hover .afig img{transform:none}}
+
+/* getkomprice brand logo */
+.logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
+.logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.logo .lk{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#0a7d4f;color:#0a7d4f}
+:root:not([data-theme="light"]) .logo .lk{-webkit-text-fill-color:#2fd08a;color:#2fd08a}
+:root:not([data-theme="light"]) .logo .lgi rect:first-child{fill:#3d6b55}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dk-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="hbar">
-  <a class="logo" href="#">getkom<span class="lk">price</span></a>
+  <a class="logo" href="#" aria-label="getkomprice home"><svg class="lgi" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="2" width="7" height="27" rx="3.5" fill="#bfd9cb"/><rect x="11.5" y="11" width="7" height="18" rx="3.5" fill="#6fb08f"/><circle cx="25.5" cy="10.5" r="3.6" fill="#ffc43d"/><rect x="22" y="17" width="7" height="12" rx="3.5" fill="#0a7d4f"/></svg><span class="lgw">get<span class="lk">kom</span>price</span></a>
   <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="q" type="search" autocomplete="off" placeholder="iPhone, AC, ফ্রিজ, rice cooker… what we hunting?" aria-label="Search products"></div>
   <nav class="top" id="ntop"></nav><a class="tgl" id="abell" href="#alerts" aria-label="Price alerts" title="Price alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="cnt" hidden></span></a><button class="tgl" id="tgl" type="button" aria-label="Switch to light mode" title="Light / dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button class="btn sm p" id="wbtn" data-wallet>Wallet</button>
@@ -1242,7 +1250,7 @@ function railDots(){for(const r of app.querySelectorAll('.brail')){if(r.nextElem
   bs.forEach((b,i)=>b.onclick=()=>r.children[i]?.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest',inline:'start'}));r.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});sync()}}
 function footHTML(){return `<div class="fbiz"><div class="fbh"><b class="fh" style="margin:0">Business flow</b><a href="#how" class="btn o sm">See all flows →</a></div>
   <div class="fflow" aria-label="getkomprice business flow">${FLOWS[0][4].map(([ic,t,d],i)=>`<a href="#how-money" class="ff" title="${d}"><span class="fic">${fi(ic)}</span><span><b>${t}</b><small>${d}</small></span></a>${i<FLOWS[0][4].length-1?'<span class="fsep" aria-hidden="true">›</span>':''}`).join('')}</div></div>
-  <div class="fcols"><div><a class="logo" href="#">getkom<span class="lk">price</span></a><p class="mut" style="margin:8px 0 0;max-width:22em">Compare prices across Bangladesh's shops, banks and bike sellers — one scan, cheapest first.</p></div>
+  <div class="fcols"><div><a class="logo" href="#" aria-label="getkomprice home"><svg class="lgi" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="2" width="7" height="27" rx="3.5" fill="#bfd9cb"/><rect x="11.5" y="11" width="7" height="18" rx="3.5" fill="#6fb08f"/><circle cx="25.5" cy="10.5" r="3.6" fill="#ffc43d"/><rect x="22" y="17" width="7" height="12" rx="3.5" fill="#0a7d4f"/></svg><span class="lgw">get<span class="lk">kom</span>price</span></a><p class="mut" style="margin:8px 0 0;max-width:22em">Compare prices across Bangladesh's shops, banks and bike sellers — one scan, cheapest first.</p></div>
   ${[['Explore',[['products','Products'],['','Home'],['deals','Best deals'],['offers','Today’s offer'],['bikes','Bike vs bike'],['guides','Buying guides']]],['Services',[['t-phones','Price tables'],['money','Loans'],['cards','Credit cards'],['buffet','Hotel buffets'],['telco','Data packs']]],['Company',[['how','How getkomprice works'],['how-partner','For partners'],['shops','Shops we scan'],['alerts','Price alerts']]]].map(([h,L])=>`<div><b class="fh">${h}</b>${L.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('')}</div>`).join('')}</div>`}
 
 // ---------- BUYING GUIDES: articles with matched free-licence photos (Pexels, loaded by direct URL) ----------
