@@ -1,4 +1,4 @@
-# damkoto — price compare (Bangladesh)
+# getkomprice — price compare (Bangladesh)
 
 Single-page site (`index.html`, no build step) that compares gadget, appliance and motorcycle prices across Bangladeshi shops.
 
