@@ -1217,9 +1217,7 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
     <div class="hc-dots" role="tablist">${SLIDES.map((s,i)=>`<button type="button" role="tab" aria-label="Banner ${i+1}" aria-selected="${!i}" data-i="${i}"><i></i></button>`).join('')}</div></div>
    <div class="kask"><h1 class="ahh"><span data-i="h1">What do you want to buy</span> <mark>কম দামে</mark>?</h1>
    <form class="abox" id="hsf"><textarea id="hq" rows="1" aria-label="What do you want to buy?" placeholder="What do you want to buy কম দামে? e.g. phone under ৳30,000"></textarea>
-    <div class="abar"><span class="livep"><i></i>${SHOPN} shops live</span><button type="button" class="achip" id="hlink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Paste a link</button>
-     <button type="button" class="achip" data-wallet><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>${wEmpty()?'My cards':'My cards: '+esc([...WALLET.banks,...WALLET.mfs].slice(0,2).join(', '))}</button>
-     <span class="asp"></span><button type="button" class="amic" id="hmic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="asend" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form>
+    <div class="abar"><span class="livep"><i></i>${SHOPN} shops live</span><span class="asp"></span><button type="button" class="amic" id="hmic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="asend" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form>
    <p class="ahint" id="hhint" hidden></p></div></div>
    <form class="mbar" id="msf"><input id="mq" placeholder="Type what you want…" aria-label="Type what you want"><button type="button" class="amic big" id="mmic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form></section>
   <section class="band ksec"><div class="wrap"><div class="sec"><div><h2>Which shop is cheapest, by category</h2><p class="mut">Star Tech against the market. % = how much more a shop charges than the cheapest, on average.</p></div></div>
@@ -1751,7 +1749,7 @@ function homeWire(){heroCarousel();const hq=$('#hq'),hint=$('#hhint');if(!hq)ret
   $('#hsf').onsubmit=e=>{e.preventDefault();goSearch(hq.value)};
   hq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();goSearch(hq.value)}};
   app.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>goSearch(b.dataset.hq));
-  $('#hlink').onclick=()=>{hq.value='';hq.placeholder='Paste a product link from any shop…';hq.focus();hint.hidden=false;hint.textContent='Paste a Star Tech, Daraz or Pickaboo product link — we’ll match the model name.'};
+  if($('#hlink'))$('#hlink').onclick=()=>{hq.value='';hq.placeholder='Paste a product link from any shop…';hq.focus();hint.hidden=false;hint.textContent='Paste a Star Tech, Daraz or Pickaboo product link — we’ll match the model name.'};
   listen($('#hmic'),t=>{hq.value=t;goSearch(t)});
   $('#msf').onsubmit=e=>{e.preventDefault();goSearch($('#mq').value)};listen($('#mmic'),t=>{$('#mq').value=t;goSearch(t)});
 }
