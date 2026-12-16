@@ -673,6 +673,54 @@ body[data-r=home] .hbar .sbox,body[data-r=s] .hbar .sbox{display:none}
 .hbar .tgl{width:40px;height:40px}
 .hbar .tgl:focus:not(:focus-visible){outline:none}
 .hbar .tgl:focus-visible{outline:2px solid #3b5bff;outline-offset:2px}
+
+/* ===== v4: carousel hero, shop-vs-shop table, category banners, market table ===== */
+.kh{padding:18px max(4vw,16px) 0}
+.kwrap{max-width:1240px;margin:0 auto}
+.hcar{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/9;max-height:560px;width:100%;background:#0f1120;box-shadow:0 20px 50px rgba(19,17,25,.16)}
+.hc-track{position:absolute;inset:0}
+.hc-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease,transform 6s ease;transform:scale(1.02)}
+.hc-slide.on{opacity:1;transform:scale(1);z-index:1}
+.hc-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hc-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#131119;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transition:opacity .2s}
+.hcar:hover .hc-nav,.hc-nav:focus-visible{opacity:1}.hc-nav.prev{left:14px}.hc-nav.next{right:14px}
+.hc-dots{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;border-radius:999px;background:rgba(15,17,32,.35);backdrop-filter:blur(6px)}
+.hc-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;overflow:hidden;position:relative;transition:width .3s}
+.hc-dots button.on{width:30px;background:rgba(255,255,255,.35)}
+.hc-dots button.on i{position:absolute;inset:0;background:#ffd33c;transform-origin:left;transform:scaleX(0)}
+.hcar.run .hc-dots button.on i{animation:hcp 5s linear forwards}.hcar.paused .hc-dots button.on i{animation-play-state:paused}
+@keyframes hcp{to{transform:scaleX(1)}}
+.kask{position:relative;z-index:4;width:min(860px,calc(100% - 32px));margin:-54px auto 0;text-align:center}
+.kask .ahh{font-size:clamp(22px,2.6vw,30px);margin:0 0 12px;display:inline-block;background:var(--card);padding:10px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(19,17,25,.12)}
+.kask .abox{margin:0 auto}.kask .livep{border:0;padding:0 8px 0 2px;background:none}
+.ksec{padding-top:clamp(36px,5vw,56px)!important;padding-bottom:0!important}.ksec .sec{margin-bottom:14px}.ksec h2{margin:0}.ksec .sec p{margin:4px 0 0}
+.mtab{min-width:980px}.mtab th{white-space:nowrap}.mtab td{vertical-align:middle}.mtab td small{display:block}
+.mtab th.st,.mtab td.st{background:rgba(59,91,255,.06)}.mtab th.st{color:#3b5bff;font-weight:700}
+.mtab .only{font-size:12px;color:var(--mut)}
+.mcat{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.mci{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}.mci svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.cbn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:170px;gap:12px}
+.cb{position:relative;overflow:hidden;border-radius:20px;color:#fff;text-decoration:none;display:flex;align-items:flex-end;padding:16px;isolation:isolate}
+.cb.big{grid-column:span 2;grid-row:span 2}
+.cb>svg{position:absolute;right:18px;top:18px;width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:1.3;opacity:.45;z-index:-2}
+.cb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .5s}
+.cb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,20,0) 35%,rgba(10,10,20,.78))}
+.cb:hover>img{transform:scale(1.05)}
+.cbt b{display:block;font-size:17px;line-height:1.2}.cb.big .cbt b{font-size:26px}.cbt small{display:block;opacity:.85;font-size:13px;margin-top:3px}.cbt .bn{font-weight:500;opacity:.85;font-size:.8em}
+.cbg{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:#fff;color:#131119;display:grid;place-items:center;font-weight:700;opacity:0;transform:scale(.8);transition:.2s}
+.cb:hover .cbg{opacity:1;transform:none}
+.mkt .pgo{display:flex;align-items:center;justify-content:flex-end;gap:14px}.mkt .pgo>span{text-align:right}
+.mkt .pv{display:block;font-size:18px}.mkt .pgo small{display:block;font-size:12px}
+.mkt td.dn,.mkt th:last-child{display:none}
+.mkt tr.best td{background:var(--ys)}.mkt tr.best td:first-child{box-shadow:inset 3px 0 0 #ffd33c}
+@media(max-width:980px){.cbn{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.cb.big{grid-column:span 2;grid-row:span 1}}
+@media(max-width:760px){
+ .kh{padding:12px 12px 0}.hcar{border-radius:18px}.hc-nav{display:none}
+ .kask{margin-top:16px;width:100%;text-align:left}.kask .ahh{font-size:22px;padding:0;background:none;box-shadow:none}.kask .abox{display:none}
+ .cbn{grid-auto-rows:130px;gap:10px}.cbt b,.cb.big .cbt b{font-size:16px}
+ .mkt .pgo{flex-direction:column;align-items:flex-end;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.hc-slide{transition:none;transform:none}.cb>img{transition:none}}
 /* getkomprice brand logo */
 .logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
 .logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -1139,38 +1187,34 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
   document.title=catalog?'All products — getkomprice':cat?`${cat.n} price in Bangladesh — getkomprice`:'getkomprice — compare gadget prices in Bangladesh';
   const TOPD=[...PRODUCTS].filter(p=>inStock(p).length>=2).sort((a,b)=>(drop7(b)-drop7(a))||((highest(b)-lowest(b))/highest(b)-(highest(a)-lowest(a))/highest(a))).slice(0,8);
   const bc=(id,big)=>{const c=C[id],L=PRODUCTS.filter(p=>p.cat===id);return `<a class="bcard g-${id} ${big||''}" href="#c-${id}">${icon(id)}${catImg(id)}<span class="barrow" aria-hidden="true">↗</span><span class="btx"><b>${esc(c.n)}</b><small>From ${tk(Math.min(...L.map(lowest)))}</small></span></a>`};
-  const REALC=[...new Set(PRODUCTS.filter(p=>p.real&&p.img&&p.cat!=='bikes').map(p=>p.cat))];
-  const TOP=REALC.map(c=>PRODUCTS.filter(p=>p.cat===c&&p.real&&p.img).sort((a,b)=>lowest(a)-lowest(b))[0]).filter(Boolean).slice(0,8);
-  const pick=(cat,fn,why)=>{const L=PRODUCTS.filter(p=>p.cat===cat&&p.img&&fn(p)).sort((a,b)=>lowest(a)-lowest(b));return L[0]?{p:L[0],why}:null};
-  const sp=(p,k)=>String((p.specs||{})[k]||'')+' '+p.title;
-  const BEST=[pick('phones',p=>/Samsung/.test(p.brand),'Cheapest Samsung'),pick('laptops',p=>/Core i5|Ryzen 5/.test(sp(p,'CPU')),'Cheapest Core i5 / Ryzen 5'),pick('ac',p=>/^Inverter/.test((p.specs||{}).Tech||''),'Cheapest inverter AC'),pick('monitors',p=>/144Hz/.test(sp(p,'Refresh')),'Cheapest 144Hz'),pick('fridge',p=>/Glass/.test((p.specs||{}).Type||''),'Cheapest glass-door fridge'),pick('tablets',p=>/Samsung/.test(p.brand),'Cheapest Samsung tablet'),pick('audio',p=>/Yes/.test((p.specs||{}).ANC||''),'Cheapest ANC earbuds'),pick('power',p=>/22\.5W/.test(p.title),'Cheapest 22.5W charging')].filter(Boolean);
-  const SHOPB=SHOPS.map(sh=>{const L=OFFERS.filter(o=>o.shop===sh.id&&live(o));const top=L.map(o=>o.pct||0).sort((a,b)=>b-a)[0]||0;return{sh,n:L.length,top,best:L.find(o=>(o.pct||0)===top)||L[0]}}).filter(x=>x.n).sort((a,b)=>b.n-a.n||b.top-a.top).slice(0,5);
-  const CARDB=[...CARDS].map(c=>({c,n:cardOffers(c).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,5);
-  const TRY=[['Gadgets','phones','Samsung Galaxy A07 vs Redmi 17, which is cheaper today?'],['Home','ac','১ টন ইনভার্টার এসি, সবচেয়ে কম দাম'],['Laptops','laptops','Best laptop under ৳65,000'],['Accessories','audio','ANC earbuds under ৳1,000']];
-  const ASK=[['phones','Best phone under ৳25k'],['ac','১ টন এসি, সবচেয়ে কম দাম কোথায়?'],['laptops','Core i5 laptop under 70k'],['power','22.5W power bank under 1200']];
-  app.innerHTML=`${!full?'':`<section class="khero"><div class="ah">
-   <span class="livep"><i></i>Live prices from ${SHOPN} shops · updated <b id="updm">9</b> min ago</span>
-   <h1 class="ahh"><span data-i="h1">What do you want to buy</span> <mark>কম দামে</mark>?</h1>
-   <p class="ahs" data-i="sub">Type it or say it, in Bangla or English. We check every shop, card and offer, then show you the cheapest.</p>
+  const SLIDES=[['tech','#products','সবকিছুর আসল দাম এক ক্লিকেই জানুন — bikes, phones, home appliances, laptops'],['buffet','#buffet','বেস্ট বুফে ডিল — compare restaurant buffet deals'],['loans','#money','সবচেয়ে কম সুদে সেরা ব্যাংক লোন — compare bank loan rates'],['data','#telco','সেরা ডাটা প্যাক ও সিম অফার তুলনা — GP, Robi, Airtel, Banglalink, Teletalk'],['food','#offers','অর্ডার আগে সেরা কুপন নিন — food delivery promo codes'],['home','#c-kitchen','ঘর ও কিচেনে সাশ্রয়ী সেরা ডিল — home and kitchen appliances'],['cameras','#c-cameras','ছবির গিয়ারে আসল কম দাম — cameras, lenses and accessories']];
+  const MAIN=['startech','ryans','pickaboo','daraz','techland','transcom'].filter(id=>S[id]);
+  const SHOPCMP=CATS.filter(c=>PRODUCTS.some(p=>p.cat===c.id)).map(c=>{const L=PRODUCTS.filter(p=>p.cat===c.id);const idx={},win={};
+    for(const p of L){const lo=lowest(p);for(const l of inStock(p)){const v=lp(p,l)/lo-1;(idx[l.sid]=idx[l.sid]||[]).push(v)}const ch=cheapest(p).sid;win[ch]=(win[ch]||0)+1}
+    const avg=Object.fromEntries(Object.entries(idx).map(([k,a])=>[k,a.reduce((x,y)=>x+y,0)/a.length]));
+    const best=Object.entries(win).sort((a,b)=>b[1]-a[1])[0];const bc={};for(const p of L)bc[p.brand]=(bc[p.brand]||0)+1;
+    return{c,n:L.length,from:Math.min(...L.map(lowest)),best:best&&{sid:best[0],k:best[1]},avg,shops:Object.keys(idx).length,brands:Object.entries(bc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}});
+  const cell=(r,id)=>{const v=r.avg[id];if(v==null)return '<td class="n mut">—</td>';if(r.shops<2)return '<td class="n"><span class="only">Only shop tracked</span></td>';return v<0.005?'<td class="n"><span class="bdg b-y">Lowest</span></td>':`<td class="n">+${(v*100).toFixed(1)}%</td>`};
+  app.innerHTML=`${!full?'':`<section class="kh"><div class="kwrap">
+   <div class="hcar" id="hcar" aria-roledescription="carousel" aria-label="Featured">
+    <div class="hc-track">${SLIDES.map(([k,href,alt],i)=>`<a class="hc-slide${i?'':' on'}" href="${href}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" ${i?'aria-hidden="true" tabindex="-1"':''}><picture><source media="(max-width:640px)" srcset="banners/${k}-m.jpg"><img src="banners/${k}.jpg" alt="${esc(alt)}" width="1344" height="756" ${i?'loading="lazy"':'fetchpriority="high"'}></picture></a>`).join('')}</div>
+    <button class="hc-nav prev" type="button" aria-label="Previous banner">‹</button><button class="hc-nav next" type="button" aria-label="Next banner">›</button>
+    <div class="hc-dots" role="tablist">${SLIDES.map((s,i)=>`<button type="button" role="tab" aria-label="Banner ${i+1}" aria-selected="${!i}" data-i="${i}"><i></i></button>`).join('')}</div></div>
+   <div class="kask"><h1 class="ahh"><span data-i="h1">What do you want to buy</span> <mark>কম দামে</mark>?</h1>
    <form class="abox" id="hsf"><textarea id="hq" rows="2" aria-label="What do you want to buy?" placeholder="Best phone under ৳30,000 with a good camera"></textarea>
-    <div class="abar"><button type="button" class="achip" id="hphoto"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Photo</button><input type="file" id="hfile" accept="image/*" hidden>
-     <button type="button" class="achip" id="hlink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Paste a link</button>
+    <div class="abar"><span class="livep"><i></i>${SHOPN} shops live</span><button type="button" class="achip" id="hlink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Paste a link</button>
      <button type="button" class="achip" data-wallet><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>${wEmpty()?'My cards':'My cards: '+esc([...WALLET.banks,...WALLET.mfs].slice(0,2).join(', '))}</button>
      <span class="asp"></span><button type="button" class="amic" id="hmic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="asend" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form>
-   <p class="ahint" id="hhint" hidden></p>
-   <div class="tryhd"><b>Try asking</b><span>${['phones','laptops','ac','fridge','audio','power'].map(c=>`<a href="#c-${c}">${esc(C[c].n)}</a>`).join(' · ')} · <a href="#offers">Card offers</a> · <a href="#telco">Data packs</a> · <a href="#buffet">Buffets</a></span></div>
-   <div class="try">${TRY.map(([t,ic,q])=>`<button type="button" class="tq" data-hq="${esc(q)}"><small><span class="tqi">${icon(ic)}</span>${t}</small><span>${esc(q)}</span></button>`).join('')}</div>
-   <div class="pask"><b>People are asking</b>${ASK.map(([ic,q],i)=>`<button type="button" class="pq" data-hq="${esc(q)}"><span class="pqi q${i}">${icon(ic)}</span>${esc(q)}</button>`).join('')}</div>
-   <div class="afoot"><span>Prices are checked live. We never sell. We just point you to the cheapest shop.</span><span>Star Tech · Ryans · Pickaboo · Daraz · Walton · Transcom · +${Math.max(0,SHOPN-6)} more</span></div></div>
+   <p class="ahint" id="hhint" hidden></p></div></div>
    <form class="mbar" id="msf"><input id="mq" placeholder="Type what you want…" aria-label="Type what you want"><button type="button" class="amic big" id="mmic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form></section>
-  <section class="band hsx"><div class="wrap"><div class="sec"><div><h2>Top deals today</h2><p class="mut">Lowest live price in each category.</p></div><a href="#deals">All deals →</a></div>
-   <div class="grid pgrid">${TOP.map(card).join('')}</div></div></section>
-  <section class="band hsx"><div class="wrap"><div class="sec"><div><h2>Who gives the best offer</h2><p class="mut">Shops and cards with the most live deals.</p></div><a href="#offers">All offers →</a></div>
-   <div class="duo"><div class="panel"><h3>Best shops this week</h3><ol class="lb">${SHOPB.map((x,i)=>`<li><span class="lbn">${i+1}</span><span><b>${esc(x.sh.n)}</b><small>${esc(x.best.title)}</small></span><span class="lbv">${x.n} deals</span></li>`).join('')}</ol></div>
-   <div class="panel"><h3>Best cards to pay with</h3><ol class="lb">${CARDB.map((x,i)=>`<li><span class="lbn">${i+1}</span><span><b>${esc(x.c.bank)}</b><small>${esc(x.c.n)}</small></span><span class="lbv">${x.n} shop deals</span></li>`).join('')}</ol></div></div></div></section>
-  <section class="band hsx"><div class="wrap"><div class="sec"><div><h2>Best products</h2><p class="mut">Our pick in each category.</p></div><a href="#products">All products →</a></div>
-   <div class="grid pgrid bestg">${BEST.map(({p,why})=>card(p).replace('<a class="card"',`<a class="card" data-why="${esc(why)}"`)).join('')}</div></div></section>
-  <section class="band" id="cats"><div class="wrap"><h2>Categories</h2>${[['Gadgets',CATS.filter(c=>!c.home&&!c.veh)],['Home appliances',CATS.filter(c=>c.home)],['Motorcycles',CATS.filter(c=>c.veh)]].map(([g,L],gi)=>`<h3 class="vgh">${g}</h3><div class="vtiles">${L.map((c,i)=>`<a class="vt v${(i+gi)%4}" href="#c-${c.id}">${icon(c.id)}<span><b>${esc(c.n)}</b><small><span class="bn">${esc(c.bn)}</span> · ${PRODUCTS.filter(p=>p.cat===c.id).length} items</small></span></a>`).join('')}</div>`).join('')}</div></section>`}
+  <section class="band ksec"><div class="wrap"><div class="sec"><div><h2>Which shop is cheapest, by category</h2><p class="mut">Star Tech against the market. % = how much more a shop charges than the cheapest, on average.</p></div></div>
+   <div class="tcard"><div class="scroll"><table class="mtab"><thead><tr><th>Category</th><th>Best deal from</th>${MAIN.map(id=>`<th class="n ${id==='startech'?'st':''}">${esc(S[id].n)}</th>`).join('')}<th>Top brands</th><th class="n">From</th><th></th></tr></thead><tbody>
+   ${SHOPCMP.filter(r=>r.shops>1).map(r=>`<tr><td><a class="mcat" href="#c-${r.c.id}"><span class="mci g-${r.c.id}">${icon(r.c.id)}</span><span><b>${esc(r.c.n)}</b><small class="mut">${r.n} items · ${r.shops} shop${r.shops>1?'s':''}</small></span></a></td>
+    <td>${r.best?`<b>${esc(S[r.best.sid].n)}</b><small class="mut">${r.shops>1?`cheapest on ${r.best.k} of ${r.n}`:'only shop tracked'}</small>`:'—'}</td>${MAIN.map(id=>cell(r,id).replace('<td class="n','<td class="n'+(id==='startech'?' st':''))).join('')}
+    <td class="mut">${r.brands.map(esc).join(', ')}</td><td class="n"><b>${tk(r.from)}</b></td><td><a class="btn sm o" href="#c-${r.c.id}">Compare</a></td></tr>`).join('')}</tbody></table></div></div>
+   <p class="note" style="margin-top:10px">Star Tech-only so far (live listings, more shops coming): ${SHOPCMP.filter(r=>r.shops<2).map(r=>`<a href="#c-${r.c.id}">${esc(r.c.n)}</a>`).join(' · ')}</p></div></section>
+  <section class="band ksec" id="cats"><div class="wrap"><div class="sec"><div><h2>Shop by category</h2></div><a href="#products">All products →</a></div>
+   <div class="cbn">${CATS.filter(c=>PRODUCTS.some(p=>p.cat===c.id)).map((c,i)=>{const L=PRODUCTS.filter(p=>p.cat===c.id);return `<a class="cb ${i<2?'big':''} g-${c.id}" href="#c-${c.id}">${icon(c.id)}${catBanner(c.id)}<span class="cbt"><b>${esc(c.n)} <span class="bn">${esc(c.bn)}</span></b><small>${L.length} items · from ${tk(Math.min(...L.map(lowest)))}</small></span><span class="cbg" aria-hidden="true">↗</span></a>`}).join('')}</div></div></section>`}
   ${full?'':`<section class="band"><div class="wrap">
    ${cat?`<div class="crumb"><a href="#">Home</a> / ${cat.n}</div>${bannerHTML(cat,1)}<h1 style="font-size:clamp(30px,4vw,44px)">${cat.n} price in Bangladesh <span class="bn mut" style="font-size:.5em">${cat.bn}</span></h1><div class="sug">${CATS.map(c=>`<a class="chip ${c.id===st.cat?'on':''}" href="#c-${c.id}">${c.n}</a>`).join('')}</div><div class="hs" style="margin-top:12px"><a class="btn" href="#t-${st.cat}">Table view: every ${esc(cat.n.toLowerCase())} side by side</a>${st.cat==='bikes'?'<a class="btn p" href="#bikes">Bike vs bike →</a>':''}</div>`:catalog?`<h1 style="font-size:clamp(30px,4vw,46px)">All products</h1><p class="mut" style="margin-top:-4px">${PRODUCTS.length} products across ${CATS.length} segments. Pick a segment or filter below.</p><div class="sug cchips" style="margin:0 0 18px">${CATS.map(c=>`<button type="button" class="chip" data-go="cat-${c.id}">${esc(c.n)}</button>`).join('')}</div>`:'<h2>Everything we track</h2>'}
    <div class="filters"><select id="fbrand" aria-label="Brand"><option value="">All brands</option>${brands.map(b=>`<option ${b===st.brand?'selected':''}>${b}</option>`).join('')}</select>
@@ -1186,43 +1230,38 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
 let curP=null;
 function product(id){const p=PI[id];if(!p){app.innerHTML='<section class="band"><div class="wrap empty">Can’t find that one. <a href="#">Back to everything</a></div></section>';return}
   curP=p;const lo=lowest(p),best=cheapest(p),[vt,vw]=verdict(p);
-  const rows=[...p.listings].sort((a,b)=>(b.stock-a.stock)||eff(p,a)-eff(p,b)),bestEff=Math.min(...inStock(p).map(l=>eff(p,l)));
+  const rows=[...p.listings].sort((a,b)=>(b.stock-a.stock)||eff(p,a)-eff(p,b)),bestEff=Math.min(...inStock(p).map(l=>eff(p,l))),bestL=rows.find(l=>l.stock&&eff(p,l)===bestEff)||best;
   const myA=alerts.filter(a=>a.pid===p.id&&a.active);
   document.title=`${p.title} ${p.variant} price in Bangladesh — compare ${p.listings.length} shops`;
   app.innerHTML=`<section class="band"><div class="wrap">
   <div class="crumb"><a href="#">Home</a> / <a href="#c-${p.cat}">${C[p.cat].n}</a> / ${esc(p.title)}</div>
   <div class="phead"><div><div class="ptitle"><div class="pic g-${p.cat}">${icon(p.cat)}${photo(p)}</div><div><div class="brand">${esc(p.brand)}</div><h1 style="font-size:clamp(28px,3.8vw,42px);margin:0">${esc(p.name)}</h1><div class="mut">${esc(p.variant)} · ${p.real?`real price${p.listings.length>1?'s':''} from ${p.listings.map(l=>S[l.sid].n).join(', ')}, checked ${p.checked}`:`scanned across ${p.listings.length} shops`}</div></div></div>
    ${p.imgBy?`<div class="note" style="margin-top:8px">Photo loads live from ${esc(p.imgBy)}</div>`:''}<ul class="specs">${Object.entries(p.specs).map(([k,v])=>`<li><b>${k}</b>${esc(v)}</li>`).join('')}</ul></div>
-   <div class="sum"><div style="opacity:.85">Lowest price right now</div><div class="price">${tk(lo)}</div><div style="opacity:.85">at ${esc(S[best.sid].n)}${sim[p.id]?' · demo drop on':''}</div>
+   <div class="sum"><div style="opacity:.85">Best price right now</div><div class="price">${tk(bestEff)}</div><div style="opacity:.85">at ${esc(S[bestL.sid].n)} · after delivery & deals</div>
    <div class="verdict ${vw?'w':''}">AI verdict: ${vt}</div>
-   <div class="hs" style="margin-top:14px"><button class="btn y" data-go="alert-box">Set price alert</button><a class="btn w" href="${best.url||S[best.sid].url}" target="_blank" rel="noopener">${S[best.sid].src?'See on ':'Go to '}${esc(S[best.sid].n)}</a></div></div></div>
-  <div class="duo" style="margin-top:28px"><div class="panel"><h3 style="font-size:20px">What you actually pay</h3><p class="mut" style="margin:4px 0 14px">Price + Dhaka delivery − best card or coupon deal, in-stock shops only.</p>${spreadHTML(p,true)}</div>
-   <div class="panel"><div class="sec"><h3 style="font-size:20px">Price history</h3><div class="seg" id="rng">${[30,60,90].map(n=>`<button data-r="${n}" class="${st.range===n?'on':''}">${n}d</button>`).join('')}</div></div>
-   <div class="stats" id="stats"></div><div class="readout" id="ro">Lowest price across all shops, daily. Hover or tap to read.</div><div class="fig" id="chart" style="min-height:240px"><svg></svg></div></div></div>
-  <h2 style="margin-top:36px">Every shop, side by side</h2>
-  <table class="stack"><thead><tr><th>Shop</th><th class="n">Price</th><th>Warranty</th><th>Stock</th><th>Deals</th><th class="n">You pay</th><th></th></tr></thead><tbody>
+   <div class="hs" style="margin-top:14px"><button class="btn y" data-go="alert-box">Set price alert</button><a class="btn w" href="${bestL.url||S[bestL.sid].url}" target="_blank" rel="noopener">${S[bestL.sid].src?'See on ':'Go to '}${esc(S[bestL.sid].n)}</a></div></div></div>
+  <div class="sec" style="margin-top:32px"><div><h2 style="margin:0">Compare to the market</h2><p class="mut" style="margin:4px 0 0">Every shop side by side. Price = what you pay: shop price + Dhaka delivery − your best card or coupon deal.</p></div></div>
+  <div class="tcard"><table class="stack mkt"><thead><tr><th>Shop</th><th>Warranty</th><th>Stock</th><th>Deals</th><th class="n">Price</th><th></th></tr></thead><tbody>
   ${rows.map(l=>{const sh=S[l.sid],pr=lp(p,l),bd=bestDisc(p,l),e=eff(p,l),isB=l.stock&&e===bestEff,ofs=offersFor(p,l);
-   return `<tr class="${isB?'best':''}"><td><b>${esc(sh.n)}</b>${l.note?` <span class="bdg b-p">${esc(l.note)}</span>`:''}${sh.v&&!sh.src?' <span class="bdg b-b">Verified</span>':''}${isB?' <span class="bdg b-y">Cheapest W</span>':''}<div class="mut">${sh.src?'Price-tracking site':`★ ${sh.r} · ${sh.cod?'COD':'Prepaid only'}`}</div></td>
-   <td class="n"><b>${tk(pr)}</b>${l.reg>pr?`<div class="was">${tk(l.reg)}</div><div class="mut">${Math.round((1-pr/l.reg)*100)}% off</div>`:''}</td>
+   return `<tr class="${isB?'best':''}"><td><b>${esc(sh.n)}</b>${l.note?` <span class="bdg b-p">${esc(l.note)}</span>`:''}${sh.v&&!sh.src?' <span class="bdg b-b">Verified</span>':''}${isB?' <span class="bdg b-y">Cheapest</span>':''}<div class="mut">${sh.src?'Price-tracking site':`★ ${sh.r} · ${sh.cod?'COD':'Prepaid only'}`}</div></td>
    <td>${sh.src?'<span class="bdg b-m">At showroom</span><div class="mut">Dealer warranty</div>':l.official===null?'<span class="bdg b-m">Ask the seller</span><div class="mut">Warranty varies</div>':`${l.official?'<span class="bdg b-b">Official</span>':'<span class="bdg b-m">Unofficial</span>'}<div class="mut">${l.months} months</div>`}</td>
    <td>${sh.src?'<span class="ok">Listed</span>':l.stock?'<span class="ok">In stock</span>':'<span class="mut">Sold out</span>'}</td>
    <td>${ofs.map(o=>`<span class="bdg ${o.type==='bank'||o.type==='coupon'||o.type==='mfs'?'b-p':'b-m'}">${o.type==='mfs'?esc(o.mfs)+' '+o.pct+'%':o.type==='bank'?esc(o.bank.split(' ')[0])+' '+o.pct+'%':o.type==='coupon'?o.code:TYPES[o.type]}</span>`).join('')||'<span class="mut">—</span>'}</td>
-   <td class="n"><b>${l.stock?tk(e):'—'}</b><div class="mut">${sh.src?'On-road price':sh.dd?'+'+tk(sh.dd)+' delivery':'Free delivery'}${bd?' · −'+tk(bd):''}</div></td>
-   <td><a class="btn sm ${isB?'':'o'}" href="${l.url||sh.url}" target="_blank" rel="noopener">${sh.src?'See listing':'Go to store'}</a></td></tr>`}).join('')}</tbody></table>
-  ${p.used&&p.used.length?`<h2 style="margin-top:32px">Used market</h2><p class="mut" style="margin-top:-6px">Second-hand ads on Bikroy. Condition, papers and mileage vary — inspect before you pay.</p><table class="stack"><thead><tr><th>Seller</th><th>Year &amp; condition</th><th class="n">Asking price</th><th class="n">vs new</th><th></th></tr></thead><tbody>${[...p.used].sort((a,b)=>a.price-b.price).map(u=>`<tr><td><b>Bikroy</b> <span class="bdg b-m">Used</span></td><td>${esc(u.note)}</td><td class="n"><b>${tk(u.price)}</b></td><td class="n">−${tk(lo-u.price)}</td><td><a class="btn o sm" href="${esc(u.url)}" target="_blank" rel="noopener">See ads</a></td></tr>`).join('')}</tbody></table>`:''}
-  ${payPanel(p)}${p.cat==='bikes'?similarHTML(p):''}
-  <div class="duo" style="margin-top:36px"><div class="panel" id="alert-box"><h2>Ping me when it drops</h2>
-   <p class="mut" style="margin-top:-6px">Pick your price. When the cheapest in-stock price hits it, your alert lights up.</p>
-   <form class="form" id="af"><label>Alert me at or below (৳)<input class="inp" id="at" type="number" inputmode="numeric" min="1" required value="${r99(lo*0.95)}"></label>
+   <td class="n pcell"><div class="pgo"><span><b class="pv">${l.stock?tk(e):'—'}</b><small class="mut">${l.stock?`${tk(pr)}${sh.src?' on-road':sh.dd?' + '+tk(sh.dd)+' delivery':' · free delivery'}${bd?' − '+tk(bd)+' deal':''}`:''}</small></span><a class="btn sm ${isB?'':'o'}" href="${l.url||sh.url}" target="_blank" rel="noopener">${sh.src?'See listing':'Go to store'}</a></div></td><td class="dn"></td></tr>`}).join('')}</tbody></table></div>
+  <div class="duo" style="margin-top:28px"><div class="panel"><div class="sec"><h3 style="font-size:20px">Price history</h3><div class="seg" id="rng">${[30,60,90].map(n=>`<button data-r="${n}" class="${st.range===n?'on':''}">${n}d</button>`).join('')}</div></div>
+   <div class="stats" id="stats"></div><div class="readout" id="ro">Lowest price across all shops, daily. Hover or tap to read.</div><div class="fig" id="chart" style="min-height:240px"><svg></svg></div></div>
+  <div class="panel" id="alert-box"><h3 style="font-size:20px">Ping me when it drops</h3>
+   <form class="form" id="af" style="margin-top:12px"><label>Alert me at or below (৳)<input class="inp" id="at" type="number" inputmode="numeric" min="1" required value="${r99(lo*0.95)}"></label>
    <label>Email (optional)<input class="inp" id="ae" type="email" placeholder="you@example.com"></label>
-   <button class="btn p" type="submit">Create alert</button><div class="note" id="amsg">${myA.length?`You’ve got ${myA.length} active alert${myA.length>1?'s':''} on this — <a href="#alerts">view</a>.`:'Email pings switch on once live shop prices are connected.'}</div></form></div>
-   <div class="panel"><h3 style="font-size:20px">Test drive: fake a price drop</h3><p class="mut">Demo only. Cuts every shop’s price for this product by 8% for this visit, so you can watch an alert fire.</p>
-   <button class="btn o" id="simb">${sim[p.id]?'Undo the drop':'Drop the price 8%'}</button></div></div></div></section>`;
+   <button class="btn p" type="submit">Create alert</button><div class="note" id="amsg">${myA.length?`You’ve got ${myA.length} active alert${myA.length>1?'s':''} on this — <a href="#alerts">view</a>.`:'We’ll light it up when the cheapest in-stock price hits your number.'}</div></form></div></div>
+
+  ${p.used&&p.used.length?`<h2 style="margin-top:32px">Used market</h2><p class="mut" style="margin-top:-6px">Second-hand ads on Bikroy. Condition, papers and mileage vary — inspect before you pay.</p><table class="stack"><thead><tr><th>Seller</th><th>Year &amp; condition</th><th class="n">Asking price</th><th class="n">vs new</th><th></th></tr></thead><tbody>${[...p.used].sort((a,b)=>a.price-b.price).map(u=>`<tr><td><b>Bikroy</b> <span class="bdg b-m">Used</span></td><td>${esc(u.note)}</td><td class="n"><b>${tk(u.price)}</b></td><td class="n">−${tk(lo-u.price)}</td><td><a class="btn o sm" href="${esc(u.url)}" target="_blank" rel="noopener">See ads</a></td></tr>`).join('')}</tbody></table>`:''}
+  ${p.cat==='bikes'?similarHTML(p):''}
+</div></section>`;
   $('#rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.range=+b.dataset.r;$('#rng').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
   $('#af').onsubmit=async e=>{e.preventDefault();const t=Math.round(+$('#at').value);if(!(t>0))return;const em=$('#ae').value.trim().slice(0,200);
    const a={kind:'alert',id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pid:p.id,target:t,email:em,active:true,created:new Date().toISOString(),hitAt:null};
    if(await putAlert(a)){const m=$('#amsg');if(m)m.innerHTML=`Locked in at ${tk(t)}. <a href="#alerts">See your alerts</a>.`}};
-  $('#simb').onclick=()=>{if(sim[p.id])delete sim[p.id];else sim[p.id]=0.92;render()};
   ro.disconnect();ro.observe($('#chart'));draw()}
 
 function draw(){const box=$('#chart');if(!box||!curP)return;const s=box.querySelector('svg'),W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
@@ -1675,21 +1714,32 @@ function articleView(id){const a=AI[id];if(!a){app.innerHTML='<section class="ba
 const FEST=[['Victory Day','2026-12-16'],['Christmas','2026-12-25'],['New Year','2027-01-01'],['Shab-e-Barat (moon-dependent)','2027-01-24']];
 const festStrip=()=>`<div class="sug" style="margin:0 0 16px">${FEST.map(([n,d])=>{const k=Math.ceil((new Date(d+'T00:00:00+06:00')-new Date())/DAY);return k>=0?`<span class="chip" style="cursor:default"><b style="color:var(--p2)">${k}d</b>&nbsp;to ${esc(n)}</span>`:''}).join('')}</div>`;
 
+
+const STCAT={phones:'mobile-phone',laptops:'laptop-notebook',tablets:'tablet-pc',monitors:'monitor',ac:'air-conditioner',audio:'earbuds',power:'power-bank',fridge:'refrigerator',watches:'smart-watch',tv:'television',cameras:'camera',printers:'printer',projectors:'projector',network:'router',gaming:'gaming-console'};
+function catBanner(id){const P=catSrcs(id).filter(x=>x.by!=='shop listing'),st=STCAT[id];const chain=[...(st?[{u:`https://www.startech.com.bd/image/cache/catalog/og-image/category/${st}/${st}-1200x630.webp`}]:[]),...P];if(!chain.length)return '';const[a,b,c]=chain;
+  return `<img data-web src="${esc(a.u)}" ${b?`data-alt="${esc(b.u)}"`:''} ${c?`data-fb="${esc(c.u)}"`:''} alt="" loading="lazy" referrerpolicy="no-referrer">`}
+function heroCarousel(){const root=$('#hcar');if(!root)return;const sl=[...root.querySelectorAll('.hc-slide')],dots=[...root.querySelectorAll('.hc-dots button')];let i=0,t=null;
+  const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show=k=>{i=(k+sl.length)%sl.length;sl.forEach((s,j)=>{const on=j===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on);on?s.removeAttribute('tabindex'):s.setAttribute('tabindex','-1')});dots.forEach((d,j)=>{d.setAttribute('aria-selected',j===i);d.classList.toggle('on',j===i)})};
+  const play=()=>{clearInterval(t);if(!RMq)t=setInterval(()=>{if(!document.hidden&&document.body.contains(root))show(i+1);else if(!document.body.contains(root))clearInterval(t)},5000);root.classList.remove('paused');void root.offsetWidth;root.classList.add('run')};
+  root.querySelector('.prev').onclick=()=>{show(i-1);play()};root.querySelector('.next').onclick=()=>{show(i+1);play()};
+  dots.forEach(d=>d.onclick=()=>{show(+d.dataset.i);play()});
+  root.onmouseenter=()=>{clearInterval(t);root.classList.add('paused')};root.onmouseleave=play;root.addEventListener('focusin',()=>{clearInterval(t);root.classList.add('paused')});
+  let x0=null;root.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});root.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));play()}x0=null});
+  show(0);play()}
 // ---------- search: big ask box -> results table ----------
 const goSearch=q=>{q=String(q||'').trim().slice(0,200);if(q)location.hash='s-'+encodeURIComponent(q)};
 function listen(btn,cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!btn)return;
   if(!SR){btn.title='Voice search isn’t supported in this browser';btn.onclick=()=>{const h=$('#hhint');if(h){h.hidden=false;h.textContent='Voice search needs Chrome or Edge — please type instead.'}};return}
   btn.onclick=()=>{const r=new SR();r.lang=document.documentElement.lang==='bn'?'bn-BD':'en-US';r.interimResults=false;btn.classList.add('on');r.onresult=e=>cb(e.results[0][0].transcript);r.onend=()=>btn.classList.remove('on');r.onerror=()=>btn.classList.remove('on');try{r.start()}catch(e){btn.classList.remove('on')}}}
-function homeWire(){const hq=$('#hq'),hint=$('#hhint');if(!hq)return;
+function homeWire(){heroCarousel();const hq=$('#hq'),hint=$('#hhint');if(!hq)return;
   $('#hsf').onsubmit=e=>{e.preventDefault();goSearch(hq.value)};
   hq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();goSearch(hq.value)}};
   app.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>goSearch(b.dataset.hq));
   $('#hlink').onclick=()=>{hq.value='';hq.placeholder='Paste a product link from any shop…';hq.focus();hint.hidden=false;hint.textContent='Paste a Star Tech, Daraz or Pickaboo product link — we’ll match the model name.'};
-  $('#hphoto').onclick=()=>$('#hfile').click();
-  $('#hfile').onchange=e=>{const f=e.target.files[0];if(!f)return;hint.hidden=false;hint.textContent=`Got “${f.name}”. Photo search is coming soon — type the model name for now.`;hq.focus()};
   listen($('#hmic'),t=>{hq.value=t;goSearch(t)});
   $('#msf').onsubmit=e=>{e.preventDefault();goSearch($('#mq').value)};listen($('#mmic'),t=>{$('#mq').value=t;goSearch(t)});
-  const u=$('#updm');if(u)u.textContent=1+new Date().getMinutes()%14}
+}
 // link pasted -> model words from the URL slug
 const fromLink=q=>{const m=q.match(/^https?:\/\/[^/]+\/(?:[^?#]*\/)?([^/?#]+)/i);return m?decodeURIComponent(m[1]).replace(/\.(html?|php)$/,'').replace(/[-_]+/g,' ').replace(/\b(price|in|bangladesh|bd|buy|online)\b/gi,' ').trim():q};
 function parseQ(q){q=fromLink(q);const s=q.toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/(\d),(\d)/g,'$1$2');let max=0;
