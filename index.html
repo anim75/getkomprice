@@ -821,6 +821,129 @@ body[data-r=home] .hbar .sbox,body[data-r=s] .hbar .sbox{display:none}
 .hc-dots{z-index:3!important;bottom:10px}
 .kask{margin-top:-6px!important;position:relative;z-index:4}
 @media(max-width:640px){.hcar{aspect-ratio:16/9!important}.hcar::after{height:30%}}
+
+/* ===== v8 FX design system: aurora heroes, glass, spotlight cards, tickets ===== */
+.fxh{position:relative;overflow:hidden;background:#090b1a;color:#fff;padding:clamp(40px,6vw,76px) 0 clamp(30px,4vw,52px);isolation:isolate}
+.fxa{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.fxa.a1{width:420px;height:420px;background:#3b5bff;left:-80px;top:-140px}.fxa.a2{width:360px;height:360px;background:#9b5cff;right:-60px;top:-60px;animation-delay:-5s}.fxa.a3{width:300px;height:300px;background:#ffd33c;left:45%;bottom:-220px;opacity:.35;animation-delay:-9s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.fxg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 80% at 50% 0,#000,transparent)}
+.fxh-in h1{font-size:clamp(32px,5.2vw,62px);line-height:1.04;letter-spacing:-.025em;margin:14px 0 10px;color:#fff;max-width:16ch}
+.fxh-in h1 em{font-style:normal;background:linear-gradient(90deg,#8fb0ff,#c9a7ff,#ffd33c,#8fb0ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite}
+@keyframes shim{to{background-position:300% 0}}
+.fxh-in>p{color:rgba(255,255,255,.72);max-width:46em;margin:0;font-size:clamp(15px,1.4vw,17px)}
+.fxk{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.fxk i{width:8px;height:8px;border-radius:50%;background:#34f5c5;box-shadow:0 0 0 0 rgba(52,245,197,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(52,245,197,0)}100%{box-shadow:0 0 0 0 rgba(52,245,197,0)}}
+.fxkp{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.fxkp span{display:flex;flex-direction:column;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);font-size:12.5px;color:rgba(255,255,255,.7);min-width:120px}
+.fxkp b{font:700 26px/1.1 Sora,system-ui;color:#fff}
+.fxh-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.fxs{padding-top:clamp(24px,3vw,36px)!important}
+.fxsec{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:clamp(30px,4vw,46px) 0 16px}.fxsec h2{margin:6px 0 2px}.fxsec p{margin:0}
+.fxtag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3b5bff;background:rgba(59,91,255,.1);padding:4px 10px;border-radius:999px}.fxtag.y{color:#7a5a00;background:rgba(255,211,60,.35)}
+/* buttons */
+.fxb{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font:600 14.5px/1 inherit;font-family:inherit;padding:13px 20px;border-radius:999px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#3b5bff,#7a5cff);box-shadow:0 8px 22px rgba(59,91,255,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s,box-shadow .25s}
+.fxb::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.fxb:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(59,91,255,.5),inset 0 1px 0 rgba(255,255,255,.25)}.fxb:hover::after{left:130%}.fxb:active{transform:translateY(0) scale(.98)}
+.fxb.sm{padding:9px 14px;font-size:13px}.fxb.y{background:linear-gradient(135deg,#ffd33c,#ffb020);color:#131119;box-shadow:0 8px 22px rgba(255,190,40,.4)}
+.fxb.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);box-shadow:none;backdrop-filter:blur(8px)}
+.fxb.ghost.dk{background:var(--card);color:var(--ink);border:1px solid rgba(59,91,255,.25)}
+.fxb.ok{background:linear-gradient(135deg,#10b981,#34d399)}
+/* segmented */
+.fxseg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;background:var(--card);border:1px solid rgba(59,91,255,.16);box-shadow:0 4px 18px rgba(19,17,25,.05);max-width:100%}
+.fxseg>*{border:0;background:none;font:inherit;font-weight:600;font-size:14px;color:var(--mut);padding:9px 15px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;gap:7px;align-items:center;transition:background .25s,color .25s,box-shadow .25s}
+.fxseg>*:hover{color:var(--ink);background:rgba(59,91,255,.07)}
+.fxseg>.on{color:#fff;background:linear-gradient(135deg,#3b5bff,#7a5cff);box-shadow:0 6px 16px rgba(59,91,255,.35)}
+.fxseg span{font-size:11.5px;background:rgba(59,91,255,.12);color:#3b5bff;border-radius:999px;padding:1px 7px}.fxseg .on span{background:rgba(255,255,255,.22);color:#fff}
+.fxsel{border:1px solid rgba(59,91,255,.2);border-radius:999px;padding:10px 16px;background:var(--card);font:inherit;color:var(--ink)}
+/* spotlight glow card */
+.gc{position:relative;isolation:isolate}
+.gc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(59,91,255,.14),transparent 70%);opacity:0;transition:opacity .3s}
+.gc:hover::before{opacity:1}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease var(--d,0ms),transform .55s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}.rv.in{opacity:1;transform:none}
+.glass{background:var(--card);border:1px solid rgba(59,91,255,.14);border-radius:26px;padding:clamp(18px,2.4vw,26px);box-shadow:0 18px 50px rgba(19,17,25,.07)}
+/* tickets */
+.tixg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.tix{display:grid;grid-template-columns:118px 1fr;border-radius:22px;background:var(--card);border:1px solid var(--line,#e8e9f2);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.tix:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(19,17,25,.12)}
+.tix-l{position:relative;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;padding:16px 12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px}
+.tix-l::after{content:"";position:absolute;right:-9px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 9px,var(--bg) 7px,transparent 7.5px) 0 0/18px 22px repeat-y}
+.tix-l b{font:800 30px/1 Sora,system-ui;letter-spacing:-.02em}.tix-l small{opacity:.85;font-size:12.5px}
+.tix-app{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:3px 8px;border-radius:999px;margin-bottom:8px}
+.tix-r{padding:14px 16px 14px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}.tix-who{font-size:15px;line-height:1.3}
+.tix-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:13px}.tix-f>a:not(.fxb){color:var(--mut)}
+.tt{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(59,91,255,.1);color:#3b5bff}.tt.hot{background:rgba(239,68,68,.12);color:#dc2626}.tt.live{background:rgba(16,185,129,.14);color:#059669}
+.cpn{display:flex;align-items:center;gap:8px;justify-content:space-between;border:1.5px dashed color-mix(in srgb,var(--c2) 60%,transparent);border-radius:14px;padding:6px 6px 6px 14px;background:color-mix(in srgb,var(--c1) 7%,transparent)}
+.cpn span{font:700 16px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--c2)}
+.tbar{height:4px;border-radius:9px;background:rgba(19,17,25,.07);overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2))}
+/* loans */
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+.fl2{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:18px 0 8px}.amt{font:700 26px Sora,system-ui;color:#3b5bff}
+.fxr{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b5bff,#9b5cff);outline:none}
+.fxr::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #3b5bff;box-shadow:0 0 0 6px rgba(59,91,255,.18),0 4px 12px rgba(0,0,0,.2);cursor:pointer}
+.fxr::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #3b5bff;cursor:pointer}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips2 button{border:1px solid rgba(59,91,255,.2);background:none;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}.chips2 button:hover{background:rgba(59,91,255,.08)}
+.win{border-radius:26px;padding:clamp(20px,2.6vw,30px);color:#fff;background:radial-gradient(120% 120% at 100% 0,#7a5cff,transparent 55%),linear-gradient(160deg,#131119,#1d2350 70%,#2b3fc7);box-shadow:0 24px 60px rgba(29,35,80,.35);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.win .mut,.win small{color:rgba(255,255,255,.7)}.win-n{font:700 clamp(22px,2.6vw,30px)/1.15 Sora,system-ui}
+.win-p{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.win-p b{font:800 clamp(40px,5vw,60px)/1 Sora,system-ui;background:linear-gradient(90deg,#fff,#ffd33c);-webkit-background-clip:text;background-clip:text;color:transparent}.win-p span{opacity:.75}
+.win-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.win-m span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.win-m b{font-size:17px}
+.win-bar{height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}.win-bar i{display:block;height:100%;background:linear-gradient(90deg,#7aa2ff,#3b5bff);box-shadow:0 0 14px #7aa2ff}
+.win .fxb{align-self:flex-start}
+.rank{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:38px minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line,#e8e9f2);border-radius:18px;padding:12px 16px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.rk:hover{transform:translateX(4px);border-color:rgba(59,91,255,.35);box-shadow:0 10px 26px rgba(59,91,255,.12)}
+.rk.top{border-color:#ffd33c;box-shadow:0 0 0 3px rgba(255,211,60,.3)}
+.rk-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#3b5bff,#7a5cff);font-size:13px}.rk.top .rk-i{background:linear-gradient(135deg,#ffd33c,#ffb020);color:#131119}
+.rk-n{display:flex;flex-direction:column;min-width:0}.rk-n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-n small,.rk-v small{color:var(--mut);font-size:12px}
+.rk-b{height:10px;border-radius:9px;background:rgba(59,91,255,.1);overflow:hidden}.rk-b i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#3b5bff,#7aa2ff);box-shadow:0 0 12px rgba(59,91,255,.45);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.rk-v{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.rk-v b{white-space:nowrap}
+.rk.mini{grid-template-columns:38px minmax(0,1.2fr) minmax(0,1fr) auto;padding:8px 10px;border-radius:14px}
+/* buffets */
+.b3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.b3c{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line,#e8e9f2);transition:transform .3s,box-shadow .3s}.b3c:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(19,17,25,.14)}
+.b3p{position:relative;height:150px;background:linear-gradient(135deg,#ff8a3d,#ff3d77 60%,#7a5cff)}.b3p img,.hc-p img,.wlp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b3x{position:absolute;right:12px;top:12px;font:800 22px/1 Sora,system-ui;color:#131119;background:#ffd33c;padding:10px 14px;border-radius:16px;box-shadow:0 0 0 0 rgba(255,211,60,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,211,60,0)}100%{box-shadow:0 0 0 0 rgba(255,211,60,0)}}
+.b3b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}.b3b>b{font:700 18px Sora,system-ui}.b3b>small{color:var(--mut)}.b3n{font-weight:600;margin-top:4px}
+.wl{display:grid;gap:10px}
+.wli{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line,#e8e9f2);text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s}.wli:hover{transform:translateX(4px);border-color:rgba(59,91,255,.35)}
+.wli.on{border-color:rgba(16,185,129,.45);box-shadow:0 0 0 3px rgba(16,185,129,.12)}
+.wlp{position:relative;width:64px;height:64px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#3b5bff,#9b5cff)}
+.wli>span:nth-child(2){display:flex;flex-direction:column}.wli small{color:var(--mut)}.wlo{font-weight:600;font-size:14px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.hcard{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line,#e8e9f2);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}.hcard:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(19,17,25,.14)}
+.hc-p{position:relative;height:170px;background:linear-gradient(135deg,#3b5bff,#9b5cff 60%,#ff3d77)}
+.hc-sh{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,10,25,.8))}
+.hc-x{position:absolute;right:12px;top:12px;font:800 18px/1 Sora,system-ui;color:#fff;background:rgba(19,17,25,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:14px}
+.hc-t{position:absolute;left:16px;bottom:12px;right:16px;color:#fff;display:flex;flex-direction:column}.hc-t b{font:700 19px Sora,system-ui}.hc-t small{opacity:.85}
+.hc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.hc-pay{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hc-pay b{font:700 20px Sora,system-ui}
+.hc-o{display:flex;flex-wrap:wrap;gap:6px}.hc-o span{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(59,91,255,.08);color:#3b5bff;font-weight:600}
+/* telco */
+.opbar{display:flex;gap:8px;flex-wrap:wrap}
+.opb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line,#e2e4ee);background:var(--card);border-radius:999px;padding:7px 14px 7px 7px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink);transition:.25s}
+.opb:first-child{padding-left:14px}
+.opb i{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.opb:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,17,25,.1)}
+.opb.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--c1,#3b5bff),var(--c2,#7a5cff));box-shadow:0 8px 22px color-mix(in srgb,var(--c1,#3b5bff) 45%,transparent)}.opb.on i{background:rgba(255,255,255,.25)}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.pkc{border-radius:22px;padding:14px 16px 16px;background:var(--card);border:1px solid var(--line,#e8e9f2);display:flex;flex-direction:column;gap:4px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pkc::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c1) 30%,transparent),transparent 70%);z-index:-1}
+.pkc:hover{transform:translateY(-5px);box-shadow:0 18px 40px color-mix(in srgb,var(--c1) 25%,transparent)}
+.pk-h{display:flex;justify-content:space-between;align-items:center}.pk-op{font-size:11px;font-weight:800;color:#fff;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,var(--c1),var(--c2))}.pk-d{font-size:12.5px;color:var(--mut);font-weight:600}
+.pk-gb{font:800 40px/1 Sora,system-ui;margin-top:8px;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}.pk-gb small{font-size:15px;margin-left:4px}
+.pk-p{font:700 20px Sora,system-ui}
+/* shops podium */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}
+.pod{border-radius:24px;padding:20px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;color:#fff;background:linear-gradient(160deg,#1d2350,#3b5bff);box-shadow:0 18px 40px rgba(59,91,255,.25)}
+.pod.p1{background:linear-gradient(160deg,#131119,#3b2a00 40%,#ffb020);min-height:220px;justify-content:center;box-shadow:0 20px 50px rgba(255,176,32,.35)}.pod.p2{min-height:190px;justify-content:center}.pod.p3{min-height:170px;justify-content:center;background:linear-gradient(160deg,#1d2350,#7a5cff)}
+.pod b{font:700 18px Sora,system-ui}.pod small{opacity:.75}.pod-v{font:800 44px/1 Sora,system-ui}
+.pod-m{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.pod.p1 .pod-m{background:#ffd33c;color:#131119}
+@media(max-width:860px){.lgrid{grid-template-columns:1fr}.rk{grid-template-columns:34px minmax(0,1fr) auto;row-gap:8px}.rk-b{grid-column:1/-1;order:5}.rk .rk-v:last-child{display:none}.rk.mini .rk-v{display:flex}.win-m{grid-template-columns:1fr 1fr}.podium{grid-template-columns:1fr}.pod{min-height:0!important}.tix{grid-template-columns:100px 1fr}}
+@media(prefers-reduced-motion:reduce){.fxa,.fxh-in h1 em,.fxk i,.b3x,.rk-b i{animation:none!important}.rv{opacity:1;transform:none;transition:none}.fxb::after{display:none}}
+.fxh{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}.fxh .wrap{max-width:1240px;margin:0 auto}
+.fxtag{align-self:flex-start}.win .fxtag.y{background:#ffd33c;color:#131119}.lgrid{align-items:start}
 /* getkomprice brand logo */
 .logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
 .logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -1247,13 +1370,15 @@ function catalogHTML(){const groups=[['Gadgets',CATS.filter(c=>!c.home&&!c.veh)]
    <div class="rail prail">${P.slice(0,10).map(card).join('')}</div></section>`}).join('')).join('')}
 const listHTML=()=>route().v==='products'&&!st.q&&!st.brand&&!st.off?catalogHTML():gridHTML();
 function gridHTML(){const L=filtered();return L.length?`<div class="grid">${L.map(card).join('')}</div>`:`<div class="empty">Nothing for “${esc(st.q)}” yet. Try “iPhone”, “gaming laptop” or “ANC”.</div>`}
-function offerCard(o){const sh=S[o.shop],left=endOf(o)-new Date(),d=Math.floor(left/DAY),h=Math.floor(left%DAY/36e5);
-  const val=o.type==='mfs'?`${o.pct}% cashback`:o.type==='bank'?`${o.pct}% off`:o.type==='coupon'?(o.flat?tk(o.flat)+' off':o.pct+'% off'):o.type==='emi'?'0% EMI':'Sale';
-  return `<div class="offer"><span class="otype t-${o.type}">${TYPES[o.type]}</span><div class="big">${val}</div><div><b>${esc(sh.n)}</b> — ${esc(o.title)}</div>
-  ${o.bank?`<div class="mut">${esc(o.bank)}</div>`:''}${o.mfs?`<div class="mut">Pay with ${esc(o.mfs)}</div>`:''}${o.cap?`<div class="mut">Up to ${tk(o.cap)} off${o.min?` · min. spend ${tk(o.min)}`:''}</div>`:o.min?`<div class="mut">Min. spend ${tk(o.min)}</div>`:''}
-  ${o.code?`<div class="code"><span>${o.code}</span><button class="btn o sm" data-copy="${o.code}">Copy</button></div>`:''}
-  <div class="${d<3?'end':'mut'}">${d<3?'Ending soon · ':''}${d>0?d+'d '+h+'h':h+'h'} left</div>
-  <a class="btn o sm" href="${sh.url}" target="_blank" rel="noopener">Go to ${esc(sh.n)}</a></div>`}
+function offerCard(o){const sh=S[o.shop],left=endOf(o)-new Date(),d=Math.floor(left/DAY),h=Math.floor(left%DAY/36e5),span=Math.max(1,(endOf(o)-new Date(o.start||Date.now()-14*DAY))/DAY);
+  const val=o.type==='mfs'?`${o.pct}%`:o.type==='bank'?`${o.pct}%`:o.type==='coupon'?(o.flat?tk(o.flat):o.pct+'%'):o.type==='emi'?'0%':'Sale',sub=o.type==='mfs'?'cashback':o.type==='emi'?'EMI':o.type==='campaign'?'campaign':'off';
+  const C={bank:['#3b5bff','#7a5cff'],mfs:['#e2136e','#ff5fa2'],emi:['#0ea5a4','#34d3c5'],coupon:['#ff8a00','#ffc93c'],campaign:['#131119','#3b3f6b']}[o.type]||['#3b5bff','#7a5cff'];
+  return `<div class="tix gc rv" style="--c1:${C[0]};--c2:${C[1]}"><div class="tix-l"><span class="tix-app">${TYPES[o.type]}</span><b>${val}</b><small>${sub}</small></div>
+  <div class="tix-r"><div class="tix-who"><b>${esc(sh.n)}</b> · ${esc(o.title)}</div>
+  ${o.bank?`<div class="mut">${esc(o.bank)}</div>`:''}${o.mfs?`<div class="mut">Pay with ${esc(o.mfs)}</div>`:''}${o.cap?`<div class="mut">Up to ${tk(o.cap)} off${o.min?` · min. ${tk(o.min)}`:''}</div>`:o.min?`<div class="mut">Min. spend ${tk(o.min)}</div>`:''}
+  ${o.code?`<div class="cpn"><span>${o.code}</span><button type="button" class="fxb sm" data-copy="${o.code}">Copy</button></div>`:''}
+  <div class="tbar"><i style="width:${Math.max(4,Math.min(100,d/span*100)).toFixed(0)}%"></i></div>
+  <div class="tix-f"><span class="tt ${d<3?'hot':''}">${d>0?d+'d '+h+'h':h+'h'} left</span><a class="fxb sm" href="${sh.url}" target="_blank" rel="noopener">Go to store →</a></div></div></div>`}
 const BANNER_IMG={phones:'https://www.startech.com.bd/image/cache/catalog/mobile/xiaomi/redmi-a7/redmi-a7-black-official-02-228x228.webp',laptops:'https://www.startech.com.bd/image/cache/catalog/laptop/lenovo/ideapad-slim-3-15amn8/ideapad-slim-3-15amn8-01-228x228.webp',ac:'https://www.startech.com.bd/image/cache/catalog/air-conditioner/midea/msi-12crn/msi-12crdn8-ag1-01-228x228.webp',bikes:'https://www.bikebd.com/den/storage/app/files/shares/images/productimages/slider/r15-v4-racing-blue628a006fbb878.webp'};
 const BLINE={phones:'Flagships to budget kings',laptops:'Work, study, game',tablets:'Big screens, small bags',watches:'Track it all',audio:'ANC, buds & cans',power:'Never hit 1%',monitors:'More pixels, more Hz',acc:'Mice, keys & chargers',tv:'4K for movie night',fridge:'Keep it frosty',ac:'Beat the Dhaka heat',washer:'Laundry on autopilot',kitchen:'Rice cookers to air fryers',home:'Fans, irons & more',bikes:'Real on-road prices',cameras:'Body, dash & lenses',gaming:'Retro to handheld',printers:'Print at home',network:'Faster home WiFi',projectors:'Cinema on your wall'};
 // banner photos: openly licensed images on Wikimedia Commons, loaded live by link (credit shown on each banner)
@@ -1386,17 +1511,33 @@ function draw(){const box=$('#chart');if(!box||!curP)return;const s=box.querySel
   hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv)}
 const ro=new ResizeObserver(()=>draw());
 
-function offersView(){document.title='Gadget deals, coupons & bank card offers in Bangladesh — getkomprice';
+
+// Food-delivery coupons, from bank & card-network pages (checked Dec 2026)
+const FOOD=[
+ {app:'Foodi',code:'MASTER10',val:'10% off',who:'Mastercard (debit, credit, prepaid) saved in the Foodi app',min:399,cap:0,end:'2026-12-31',src:'https://www.thedailystar.net/business/global-economy/news/mastercard-rolls-out-year-end-offers-across-travel-dining-4338816',note:'Top 10 users by orders win ৳10,000 FoodiMart vouchers'},
+ {app:'foodpanda',code:'BANKASIA100',val:'25% off',who:'Bank Asia cards',min:399,cap:100,end:'',src:'https://www.bankasia-bd.com/foodpanda',note:'Food delivery & pick-up'},
+ {app:'foodpanda',code:'CRAZY50',val:'50% off',who:'Any payment · shopper-reported code',min:0,cap:0,end:'',src:'https://www.wethrift.com/foodpanda-bangladesh',note:'Community-reported — may not work for every account'},
+ {app:'foodpanda',code:'',val:'Tk off',who:'Dealnao section in the foodpanda app',min:0,cap:0,end:'',src:'https://www.dhakatribune.com/business/374204/foodpanda%E2%80%99s-dealnao-offers-tk125-discount',note:'Rotating restaurant deals — open the Dealnao tab'}];
+const FAPP={foodpanda:{c1:'#ff2b85',c2:'#d70f64',t:'Food delivery'},Foodi:{c1:'#ff9a3c',c2:'#ff4d2e',t:'Food & FoodiMart'}};
+function foodCard(f,i){const a=FAPP[f.app],d=f.end?Math.ceil((new Date(f.end+'T23:59:59')-new Date())/DAY):null;
+  return `<div class="tix gc rv" style="--c1:${a.c1};--c2:${a.c2}"><div class="tix-l"><span class="tix-app">${esc(f.app)}</span><b>${esc(f.val)}</b><small>${f.cap?'up to '+tk(f.cap):a.t}</small></div>
+  <div class="tix-r"><div class="tix-who">${esc(f.who)}</div>${f.min?`<div class="mut">Min. order ${tk(f.min)}</div>`:''}<div class="mut" style="font-size:12.5px">${esc(f.note)}</div>
+  ${f.code?`<div class="cpn"><span>${esc(f.code)}</span><button type="button" class="fxb sm" data-copy="${esc(f.code)}">Copy</button></div>`:''}
+  <div class="tix-f">${d!=null?`<span class="tt ${d<=7?'hot':''}">${d>0?d+' days left':'Ends today'}</span>`:'<span class="tt">Ongoing · check in app</span>'}<a href="${f.src}" target="_blank" rel="noopener">Source ↗</a></div></div></div>`}
+function offersView(){document.title='Deals, coupons & card offers in Bangladesh — getkomprice';
   const mine=o=>o.type==='bank'?hasBank(o.bank):o.type==='mfs'?hasMfs(o.mfs):true;const L=OFFERS.filter(o=>live(o)&&mine(o)&&(st.offers==='all'||o.type===st.offers)&&(!st.oshop||o.shop===st.oshop)).sort((a,b)=>endOf(a)-endOf(b)),ended=OFFERS.filter(o=>!live(o)).length;
   const cnt=k=>OFFERS.filter(o=>live(o)&&(k==='all'||o.type===k)).length;
-  app.innerHTML=`<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,46px)">Deals, coupons & card offers</h1>
-  ${festStrip()}<p class="mut" style="margin-top:-4px">Every live deal from the shops we scan, ending soonest first. Card deals and coupons are already baked into each product’s “you pay” price.</p>
-  <div class="filters"><div class="sug" style="margin:0">${[['all','All'],['bank','Bank card'],['mfs','Mobile wallet'],['emi','0% EMI'],['coupon','Coupons'],['campaign','Campaigns']].map(([k,t])=>`<button class="chip ${st.offers===k?'on':''}" data-t="${k}">${t} · ${cnt(k)}</button>`).join('')}</div><button class="btn o sm" data-wallet>${wEmpty()?'Show only my wallet':'My wallet · '+wCount()}</button>
-  <select id="osh" aria-label="Shop"><option value="">All shops</option>${SHOPS.map(s=>`<option value="${s.id}" ${st.oshop===s.id?'selected':''}>${s.n}</option>`).join('')}</select></div>
-  ${L.length?`<div class="grid">${L.map(offerCard).join('')}</div>`:'<div class="empty">No live deals match these filters.</div>'}
-  ${ended?`<p class="note" style="margin-top:16px">${ended} deal${ended>1?'s have':' has'} ended and ${ended>1?'are':'is'} hidden.</p>`:''}
-  <h2 style="margin-top:32px">bKash & SIM offers</h2><p class="mut" style="margin-top:-6px">Live wallet cashback and SIM loyalty perks from bKash, Grameenphone and Robi pages.</p><div class="grid">${XOFF.filter(xok).map(xCard).join('')||'<div class="empty">None for your wallet right now.</div>'}</div></div></section>`;
-  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.offers=b.dataset.t;offersView()});$('#osh').onchange=e=>{st.oshop=e.target.value;offersView()}}
+  app.innerHTML=fxHero('Live offers · updated daily','Deals, coupons <em>&amp; card offers</em>','Food coupons, bank-card discounts and wallet cashback — sorted by what ends first.',[[cnt('all'),'shop offers'],[FOOD.length,'food coupons'],[XOFF.filter(xok).length,'wallet & SIM perks']],`<div class="fxh-cta"><a class="fxb y" href="#food" data-jump="food">Food coupons ↓</a><button type="button" class="fxb ghost" data-wallet>${wEmpty()?'Match my wallet':'My wallet · '+wCount()}</button></div>`)+`
+  <section class="band fxs"><div class="wrap">${festStrip()}
+  <div class="fxsec" id="food"><div><span class="fxtag">Food delivery</span><h2>foodpanda &amp; Foodi coupons</h2><p class="mut">Codes from bank and card-network offer pages. Tap copy, paste at checkout.</p></div></div>
+  <div class="tixg">${FOOD.map(foodCard).join('')}</div>
+  <div class="fxsec"><div><span class="fxtag">Gadget shops</span><h2>Card offers &amp; coupons</h2></div><select id="osh" class="fxsel" aria-label="Shop"><option value="">All shops</option>${SHOPS.map(s=>`<option value="${s.id}" ${st.oshop===s.id?'selected':''}>${s.n}</option>`).join('')}</select></div>
+  ${fxSeg([['all','All',cnt('all')],['bank','Bank card',cnt('bank')],['mfs','Wallet',cnt('mfs')],['emi','0% EMI',cnt('emi')],['coupon','Coupons',cnt('coupon')],['campaign','Campaigns',cnt('campaign')]],st.offers,'data-t')}
+  ${L.length?`<div class="tixg">${L.map(offerCard).join('')}</div>`:'<div class="empty">No live deals match these filters.</div>'}
+  ${ended?`<p class="note" style="margin-top:16px">${ended} ended deal${ended>1?'s are':' is'} hidden.</p>`:''}
+  <div class="fxsec"><div><span class="fxtag">bKash · GP · Robi</span><h2>Wallet &amp; SIM perks</h2></div></div><div class="tixg">${XOFF.filter(xok).map(xCard).join('')||'<div class="empty">None for your wallet right now.</div>'}</div></div></section>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.offers=b.dataset.t;offersView()});$('#osh').onchange=e=>{st.oshop=e.target.value;offersView()};
+  app.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:RM?'auto':'smooth'})});fxWire()}
 
 function alertsView(){document.title='My price alerts — getkomprice';
   const L=[...alerts].filter(a=>PI[a.pid]).sort((a,b)=>(!!b.hitAt&&b.active)-(!!a.hitAt&&a.active)||String(b.created).localeCompare(String(a.created)));
@@ -1418,27 +1559,21 @@ function alertsView(){document.title='My price alerts — getkomprice';
 
 function shopsView(){document.title='Shops we scan — getkomprice';
   const data=SHOPS.map(s=>({s,n:PRODUCTS.filter(p=>p.listings.some(l=>l.sid===s.id)).length,w:PRODUCTS.filter(p=>cheapest(p).sid===s.id).length})).sort((a,b)=>b.w-a.w||b.n-a.n),top=Math.max(1,...data.map(d=>d.w));
-  app.innerHTML=`<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,4vw,46px)">The shops we scan</h1>
-  <div class="duo"><div class="panel"><h3 style="font-size:20px">Who’s cheapest most often</h3><p class="mut" style="margin:4px 0 14px">Number of products where the shop has the lowest in-stock price.</p>
-   <div class="spread">${data.slice(0,10).map((d,i)=>`<div class="srow ${i===0?'lo':''}"><span class="nm">${esc(d.s.n)}</span><span class="tr"><span class="fl" style="width:${Math.max(4,d.w/top*100)}%"></span></span><span class="v">${d.w}</span></div>`).join('')}</div></div>
-   <div class="panel"><h3 style="font-size:20px">How it works</h3><p class="mut">The live version runs a crawler on every shop 2–4 times a day, matches the same product across shops by model and variant, and stores each price so history, drops and alerts stay accurate. New shops can also send us a product feed.</p></div></div>
-  <table class="stack" style="margin-top:24px"><thead><tr><th>Shop</th><th class="n">Rating</th><th class="n">Dhaka delivery</th><th class="n">Outside Dhaka</th><th>COD</th><th class="n">Products</th><th class="n">Cheapest on</th><th></th></tr></thead><tbody>
-  ${data.map(({s,n,w})=>`<tr><td><b>${s.n}</b> ${s.v?'<span class="bdg b-b">Verified</span>':'<span class="bdg b-m">Unverified</span>'}</td><td class="n">${s.src?'—':'★ '+s.r}</td><td class="n">${s.dd?tk(s.dd):'Free'}</td><td class="n">${s.dout?tk(s.dout):'Free'}</td><td>${s.cod?'Yes':'No'}</td><td class="n">${n}</td><td class="n">${w}</td><td><a class="btn o sm" href="${s.url}" target="_blank" rel="noopener">Visit</a></td></tr>`).join('')}</tbody></table></div></section>`}
+  app.innerHTML=fxHero('Price scanner','The shops <em>we scan</em>','Who is cheapest most often, how much delivery costs and who takes cash on delivery.',[[SHOPS.length,'shops'],[PRODUCTS.length,'products'],[PRODUCTS.reduce((a,p)=>a+p.listings.length,0),'prices tracked']])+`
+  <section class="band fxs"><div class="wrap"><div class="fxsec"><div><span class="fxtag y">Leaderboard</span><h2>Who’s cheapest most often</h2><p class="mut">Products where the shop has the lowest in-stock price.</p></div></div>
+   <div class="podium">${data.slice(0,3).map((d,i)=>`<div class="pod gc rv p${i+1}"><span class="pod-m">${i+1}</span><b>${esc(d.s.n)}</b><span class="pod-v">${d.w}</span><small>cheapest on · ${d.n} products listed</small></div>`).join('')}</div>
+   <div class="rank" style="margin-top:14px">${data.slice(3,12).map((d,i)=>`<div class="rk gc rv"><span class="rk-i">${i+4}</span><span class="rk-n"><b>${esc(d.s.n)}</b><small>${d.n} products</small></span><span class="rk-b"><i style="width:${Math.max(4,d.w/top*100).toFixed(1)}%"></i></span><span class="rk-v"><b>${d.w}</b><small>wins</small></span></div>`).join('')}</div>
+  <div class="fxsec"><div><span class="fxtag">Directory</span><h2>Delivery, COD &amp; ratings</h2></div></div>
+  <div class="tcard"><table class="stack"><thead><tr><th>Shop</th><th class="n">Rating</th><th class="n">Dhaka delivery</th><th class="n">Outside Dhaka</th><th>COD</th><th class="n">Products</th><th class="n">Cheapest on</th><th></th></tr></thead><tbody>
+  ${data.map(({s,n,w})=>`<tr><td><b>${s.n}</b> ${s.v?'<span class="bdg b-b">Verified</span>':'<span class="bdg b-m">Unverified</span>'}</td><td class="n">${s.src?'—':'★ '+s.r}</td><td class="n">${s.dd?tk(s.dd):'Free'}</td><td class="n">${s.dout?tk(s.dout):'Free'}</td><td>${s.cod?'Yes':'No'}</td><td class="n">${n}</td><td class="n">${w}</td><td><a class="fxb sm" href="${s.url}" target="_blank" rel="noopener">Visit</a></td></tr>`).join('')}</tbody></table></div></div></section>`;fxWire()}
 
 // ---------- MONEY: loans & cards (sample data) ----------
 const LTYPES=[{id:'personal',n:'Personal loan',max:2000000,def:500000,ten:[12,24,36,48,60]},{id:'durable',n:'Gadget & appliance loan',max:1000000,def:150000,ten:[6,12,18,24,36]},{id:'car',n:'Car loan',max:5000000,def:2500000,ten:[24,36,48,60,72]},{id:'home',n:'Home loan',max:20000000,def:5000000,ten:[60,120,180,240,300]}];
 const LT=Object.fromEntries(LTYPES.map(t=>[t.id,t]));
-const BANKS=[
- {id:'dbbl',n:'Dutch-Bangla Bank',personal:12.0,durable:12.25,car:11.5,home:10.5,fee:0.5,days:'5–7 days'},
- {id:'scb',n:'Standard Chartered',personal:12.0,durable:12.5,car:11.25,home:10.25,fee:1.5,days:'3–5 days'},
- {id:'ebl',n:'Eastern Bank (EBL)',personal:12.25,durable:12.5,car:11.5,home:10.75,fee:0.75,days:'3–5 days'},
- {id:'brac',n:'BRAC Bank',personal:12.5,durable:12.75,car:11.75,home:11.0,fee:1.0,days:'2–4 days'},
- {id:'city',n:'City Bank',personal:12.75,durable:13.0,car:12.0,home:11.25,fee:1.0,days:'3–5 days'},
- {id:'prime',n:'Prime Bank',personal:12.9,durable:13.0,car:12.25,home:11.5,fee:1.0,days:'5–7 days'},
- {id:'mtb',n:'Mutual Trust Bank',personal:13.0,durable:13.25,car:12.0,home:11.25,fee:1.0,days:'5–7 days'},
- {id:'jamuna',n:'Jamuna Bank',personal:13.25,durable:13.25,car:12.5,home:11.75,fee:1.0,days:'5–10 days'},
- {id:'agrani',n:'Agrani Bank',personal:13.4,durable:null,car:null,home:10.0,fee:0.25,days:'7–15 days'},
- {id:'bankasia',n:'Bank Asia',personal:13.55,durable:13.55,car:12.5,home:11.5,fee:1.0,days:'5–7 days'}];
+// Bank-wide weighted average lending rate (WAIR for loans & advances), Bangladesh Bank, October 2026
+const WAIR_SRC='https://www.bb.org.bd/econdata/bs/wair.pdf',WAIR_MON='October 2026';
+const BANKS=[['scb','Standard Chartered',10.30],['hsbc','HSBC',9.01],['mtb','Mutual Trust Bank',10.10],['ibbl','Islami Bank',10.10],['pubali','Pubali Bank',10.13],['sonali','Sonali Bank',10.02],['prime','Prime Bank',10.96],['agrani','Agrani Bank',11.22],['ebl','Eastern Bank (EBL)',11.24],['dbbl','Dutch-Bangla Bank',11.56],['city','City Bank',11.59],['jamuna','Jamuna Bank',11.61],['brac','BRAC Bank',11.67],['mercantile','Mercantile Bank',11.70],['dhaka','Dhaka Bank',11.80],['trust','Trust Bank',12.00],['premier','Premier Bank',12.02],['bankasia','Bank Asia',12.06],['janata','Janata Bank',12.09],['ncc','NCC Bank',12.23],['one','ONE Bank',12.71],['ucb','UCB',13.32],['meghna','Meghna Bank',13.52]]
+ .map(([id,n,r])=>({id,n,personal:r,durable:r,car:r,home:r,fee:0}));
 const CARDS=[
  {id:'c1',bank:'City Bank',key:'City Bank',n:'American Express Platinum',fee:5750,waive:'Free 1st year; waived on 18 transactions/yr',apr:25,free:50,lounge:1,perk:'Rewards on every spend, airport lounges, big shop discounts',tags:'lounge rewards'},
  {id:'c2',bank:'BRAC Bank',key:'BRAC Bank',n:'Visa Signature',fee:4000,waive:'Waived on 12 transactions/yr',apr:25,free:50,lounge:1,perk:'Dining cashback, lounge access, phone offers',tags:'lounge cashback'},
@@ -1450,7 +1585,7 @@ const CARDS=[
  {id:'c8',bank:'Bank Asia',key:'Bank Asia',n:'Visa Signature',fee:3000,waive:'Waived on 15 transactions/yr',apr:24,free:50,lounge:1,perk:'Lounge access, travel insurance',tags:'lounge'},
  {id:'c9',bank:'LankaBangla Finance',key:'LankaBangla',n:'Mastercard Titanium',fee:1500,waive:'Free 1st year',apr:25,free:45,lounge:0,perk:'0% EMI at partner shops',tags:'emi'}];
 const emiOf=(P,rate,n)=>{const r=rate/1200;return r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n};
-function loanRows(type,P,n){return BANKS.filter(b=>b[type]!=null).map(b=>{const e=emiOf(P,b[type],n),fee=P*b.fee/100;return{b,rate:b[type],emi:e,interest:e*n-P,fee,total:e*n+fee}}).sort((a,b)=>a.total-b.total)}
+function loanRows(type,P,n){return BANKS.filter(b=>b[type]!=null).map(b=>{const e=emiOf(P,b[type],n);return{b,rate:b[type],emi:e,interest:e*n-P,fee:0,total:e*n}}).sort((a,b)=>a.total-b.total)}
 const cardOffers=c=>OFFERS.filter(o=>live(o)&&o.type==='bank'&&o.bank&&o.bank.includes(c.key));
 function bestCardFor(p){return CARDS.filter(c=>hasBank(c.bank)).map(c=>{let best=null;for(const l of inStock(p)){const pr=lp(p,l);for(const o of offersFor(p,l)){if(o.type!=='bank'||!o.bank.includes(c.key)||(o.min&&pr<o.min))continue;const d=Math.min(pr*o.pct/100,o.cap||1e9),pay=pr+S[l.sid].dd-d;if(!best||pay<best.pay)best={pay,d,shop:S[l.sid].n,pct:o.pct}}}return best&&{c,...best}}).filter(Boolean).sort((a,b)=>a.pay-b.pay)}
 function emiFor(p){const out=[];for(const l of inStock(p)){const pr=lp(p,l);for(const o of offersFor(p,l)){if(o.type!=='emi'||(o.min&&pr<o.min))continue;const m=+(o.title.match(/(\d+) months/)||[0,12])[1];out.push({shop:S[l.sid].n,months:m,per:pr/m,price:pr})}}return out.sort((a,b)=>a.per-b.per)}
@@ -1461,29 +1596,33 @@ function payPanel(p){const lo=lowest(p),cards=bestCardFor(p).slice(0,3),emis=emi
    <div class="panel"><h3 style="font-size:20px">Pay monthly</h3><p class="mut" style="margin:4px 0 14px">0% EMI from shops vs a bank gadget loan.</p>
    <div class="picks">${emis.map(e=>`<div class="pk"><span class="ico g-tablets" style="font:700 13px Sora">0%</span><span><b>${e.months} months at ${esc(e.shop)}</b><span class="mut">No interest on credit card EMI · total ${tk(e.price)}</span></span><span class="price" style="font-size:17px">${tk(e.per)}<span class="mut">/mo</span></span></div>`).join('')}
    ${bl?`<a class="pk" href="#money"><span class="ico g-acc" style="font:700 12px Sora">${bl.rate}%</span><span><b>Bank loan, 12 months · ${esc(bl.b.n)}</b><span class="mut">Interest + fee ${tk(bl.interest+bl.fee)}</span></span><span class="price" style="font-size:17px">${tk(bl.emi)}<span class="mut">/mo</span></span></a>`:''}</div></div></div>`}
-function moneyTabs(on){return `<div class="sug" style="margin:0 0 18px">${[['money','Loans'],['cards','Credit cards'],['buffet','Hotel buffets']].map(([k,t])=>`<a class="chip ${on===k?'on':''}" href="#${k}">${t}</a>`).join('')}</div>`}
-const MNOTE='<p class="note" style="margin-top:18px">Sample rates and fees for this demo, not quotes from these banks. Real rates depend on your income and credit history; confirm with the bank. getkomprice isn’t a lender or financial adviser.</p>';
+function moneyTabs(on){return `<div class="fxseg" style="margin:0 0 18px">${[['money','Loans'],['cards','Credit cards'],['buffet','Hotel buffets']].map(([k,t])=>`<a class="${on===k?'on':''}" href="#${k}">${t}</a>`).join('')}</div>`}
+const MNOTE=`<p class="note" style="margin-top:18px">Rates are each bank’s average lending rate across all its loans (Bangladesh Bank, ${WAIR_MON} — <a href="${WAIR_SRC}" target="_blank" rel="noopener">source</a>). Personal and car loans are often priced a little higher, and processing fees are extra. Treat EMIs as estimates and confirm with the bank. getkomprice isn’t a lender or financial adviser.</p>`;
 function moneyView(){const t=LT[st2.lt];if(!t.ten.includes(st2.ten))st2.ten=t.ten[2];st2.amt=Math.min(Math.max(st2.amt,10000),t.max);
-  document.title='Compare bank loans in Bangladesh — getkomprice';
-  app.innerHTML=`<section class="band hero" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap"><span class="pill"><span class="dot"></span>${BANKS.length} banks compared</span><h1>Loans without the fine-print headache.</h1><p class="lead" style="margin:0">Pick a loan, set the amount, see every bank’s monthly EMI and the true total you pay — interest and processing fee included.</p></div></section>
-  <section class="band"><div class="wrap">${moneyTabs('money')}
-  <div class="ai" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)"><div class="form">
-   <div class="sug" style="margin:0">${LTYPES.map(x=>`<button class="chip ${x.id===st2.lt?'on':''}" data-lt="${x.id}">${x.n}</button>`).join('')}</div>
-   <label>Loan amount (৳)<input class="inp" id="lamt" type="number" inputmode="numeric" min="10000" max="${t.max}" step="10000" value="${st2.amt}"></label>
-   <input id="lrng" type="range" min="10000" max="${t.max}" step="10000" value="${st2.amt}" aria-label="Loan amount slider" style="width:100%;accent-color:var(--p)">
-   <label>Tenure<select id="lten">${t.ten.map(n=>`<option value="${n}" ${n===st2.ten?'selected':''}>${n} months${n>=24?' ('+n/12+' yr)':''}</option>`).join('')}</select></label>
-   <p class="note">Up to ${tk(t.max)} for a ${t.n.toLowerCase()}.</p></div>
+  document.title='Compare bank loan rates in Bangladesh — getkomprice';
+  const lo=Math.min(...BANKS.map(b=>b.personal)),hi=Math.max(...BANKS.map(b=>b.personal));
+  app.innerHTML=fxHero(`Bangladesh Bank data · ${WAIR_MON}`,'Bank loan rates, <em>side by side</em>',`${BANKS.length} banks ranked by their real average lending rate. Set the amount and tenure to see each bank’s EMI.`,[[BANKS.length,'banks'],[lo.toFixed(2)+'%','lowest rate'],[hi.toFixed(2)+'%','highest rate']])+`
+  <section class="band fxs"><div class="wrap">${moneyTabs('money')}
+  <div class="lgrid"><div class="glass gc rv"><span class="fxtag">Calculator</span>
+   ${fxSeg(LTYPES.map(x=>[x.id,x.n.replace(' & appliance','')]),st2.lt,'data-lt')}
+   <label class="fl2">Loan amount<span class="amt" id="lamtv">${tk(st2.amt)}</span></label>
+   <input id="lrng" class="fxr" type="range" min="10000" max="${t.max}" step="10000" value="${st2.amt}" aria-label="Loan amount">
+   <div class="chips2">${[0.1,0.25,0.5,1].map(f=>Math.round(t.max*f/10000)*10000).map(v=>`<button type="button" data-amt="${v}">${tkS(v)}</button>`).join('')}</div>
+   <label class="fl2">Tenure</label>${fxSeg(t.ten.map(n=>[n,n>=24?n/12+' yr':n+' mo']),st2.ten,'data-ten')}</div>
    <div id="lres"></div></div>
-  <h2 style="margin-top:32px">Every bank, side by side</h2><div id="ltab"></div>${MNOTE}</div></section>`;
-  const upd=()=>{const rows=loanRows(st2.lt,st2.amt,st2.ten);if(!rows.length){$('#lres').innerHTML='<div class="empty">No banks offer this loan type in the demo data.</div>';$('#ltab').innerHTML='';return}
-   const b=rows[0],mx=rows[rows.length-1].total,fl=b.total*0.98;
-   $('#lres').innerHTML=`<div class="ans"><div class="who">Cheapest overall</div><div><span class="price" style="font-size:clamp(30px,4vw,42px)">${tk(b.emi)}</span><span class="mut"> /month</span></div><div><b>${esc(b.b.n)}</b> at ${b.rate}% · total ${tk(b.total)} · you save ${tk(mx-b.total)} vs the priciest bank</div>
-    <div class="spread">${rows.slice(0,6).map((r,i)=>`<div class="srow ${i===0?'lo':''}"><span class="nm">${esc(r.b.n)}</span><span class="tr"><span class="fl" style="width:${Math.max(8,(r.total-fl)/(mx-fl||1)*100).toFixed(1)}%"></span></span><span class="v">${tkS(Math.round(r.total))}</span></div>`).join('')}</div><span class="note">Bars = total you repay.</span></div>`;
-   $('#ltab').innerHTML=`<table class="stack"><thead><tr><th>Bank</th><th class="n">Rate</th><th class="n">Monthly EMI</th><th class="n">Total interest</th><th class="n">Processing fee</th><th class="n">Total you pay</th><th>Approval</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===0?'best':''}"><td><b>${esc(r.b.n)}</b>${i===0?' <span class="bdg b-y">Cheapest W</span>':''}</td><td class="n">${r.rate}%</td><td class="n"><b>${tk(r.emi)}</b></td><td class="n">${tk(r.interest)}</td><td class="n">${tk(r.fee)} <span class="mut">(${r.b.fee}%)</span></td><td class="n"><b>${tk(r.total)}</b></td><td>${r.b.days}</td></tr>`).join('')}</tbody></table>`};
+  <div class="fxsec"><div><span class="fxtag">All banks</span><h2>Ranked by total you repay</h2></div></div><div id="ltab" class="rank"></div>${MNOTE}</div></section>`;
+  const upd=()=>{const rows=loanRows(st2.lt,st2.amt,st2.ten),b=rows[0],w=rows[rows.length-1],mx=w.total,mn=b.total;
+   $('#lamtv').textContent=tk(st2.amt);
+   $('#lres').innerHTML=`<div class="win gc"><span class="fxtag y">Cheapest bank</span><div class="win-n">${esc(b.b.n)}</div><div class="win-p"><b>${tk(b.emi)}</b><span>/month</span></div>
+    <div class="win-m"><span><small>Rate</small><b>${b.rate.toFixed(2)}%</b></span><span><small>Total interest</small><b>${tk(b.interest)}</b></span><span><small>You save vs ${esc(w.b.n)}</small><b>${tk(w.total-b.total)}</b></span></div>
+    <div class="win-bar"><i style="width:${(b.interest/(b.interest+st2.amt)*100).toFixed(1)}%"></i></div><small class="mut">Blue = interest share of what you repay</small></div>`;
+   $('#ltab').innerHTML=rows.map((r,i)=>`<div class="rk gc rv ${i===0?'top':''}"><span class="rk-i">${i+1}</span><span class="rk-n"><b>${esc(r.b.n)}</b><small>${r.rate.toFixed(2)}% avg rate</small></span>
+    <span class="rk-b"><i style="width:${Math.max(6,100-(r.total-mn)/(mx-mn||1)*70).toFixed(1)}%"></i></span><span class="rk-v"><b>${tk(r.emi)}</b><small>/mo</small></span><span class="rk-v"><b>${tk(r.total)}</b><small>total</small></span></div>`).join('');fxWire($('#ltab'))};
   app.querySelectorAll('[data-lt]').forEach(x=>x.onclick=()=>{st2.lt=x.dataset.lt;st2.amt=LT[st2.lt].def;moneyView()});
-  const sa=v=>{st2.amt=Math.min(Math.max(Math.round(+v||0),10000),t.max);upd()};
-  $('#lamt').oninput=e=>{$('#lrng').value=e.target.value;sa(e.target.value)};$('#lrng').oninput=e=>{$('#lamt').value=e.target.value;sa(e.target.value)};
-  $('#lten').onchange=e=>{st2.ten=+e.target.value;upd()};upd()}
+  app.querySelectorAll('[data-ten]').forEach(x=>x.onclick=()=>{st2.ten=+x.dataset.ten;app.querySelectorAll('[data-ten]').forEach(y=>y.classList.toggle('on',y===x));upd()});
+  app.querySelectorAll('[data-amt]').forEach(x=>x.onclick=()=>{st2.amt=+x.dataset.amt;$('#lrng').value=st2.amt;upd()});
+  $('#lrng').oninput=e=>{st2.amt=+e.target.value;upd()};upd();fxWire()}
+
 function cardsView(){document.title='Compare credit cards & card offers in Bangladesh — getkomprice';
   const F={all:()=>true,lounge:c=>c.lounge,cashback:c=>c.tags.includes('cashback'),lowfee:c=>c.fee<=2000,deals:c=>cardOffers(c).length>0};
   const L=CARDS.filter(F[st2.cf]).sort((a,b)=>cardOffers(b).length-cardOffers(a).length||a.fee-b.fee);
@@ -1498,8 +1637,8 @@ function cardsView(){document.title='Compare credit cards & card offers in Bangl
   app.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{st2.cf=b.dataset.cf;cardsView()})}
 
 // ---------- BUFFET: card-wise hotel buffet deals (from public bank/hotel pages) ----------
-const HOT={amari:['Amari Dhaka','Amaya','Gulshan 2','Dhaka'],intercon:['InterContinental Dhaka','Elements','Shahbag','Dhaka'],westin:['The Westin Dhaka','Seasonal Tastes','Gulshan 2','Dhaka'],sheraton:['Sheraton Dhaka','Garden Kitchen','Banani','Dhaka'],renaissance:['Renaissance Dhaka Gulshan','Bahar','Gulshan Avenue','Dhaka'],panpac:['Pan Pacific Sonargaon','Café Bazar','Karwan Bazar','Dhaka'],raddhaka:['Radisson Blu Water Garden','Water Garden Brasserie','Airport Road','Dhaka'],holidayinn:['Holiday Inn Dhaka City Centre','Attitude','Tejgaon','Dhaka'],crowne:['Crowne Plaza Dhaka Gulshan','The Flair','Gulshan 2','Dhaka'],crowneair:['Crowne Plaza Dhaka Airport','Mosaic','Airport area','Dhaka'],sixseasons:['Six Seasons Hotel','Bunka','Gulshan 2','Dhaka'],lemeridien:['Le Méridien Dhaka','Latest Recipe','Nikunja 2','Dhaka'],regency:['Dhaka Regency Hotel & Resort','Grandiose','Nikunja 2','Dhaka'],theway:['The Way Dhaka','Top of The Way','Gulshan','Dhaka'],sarina:['Hotel Sarina','Buffet','Banani','Dhaka'],bestwestern:['Best Western Plus','Buffet','Dhaka','Dhaka'],lakeshore:['The Lakeshore Gulshan','Buffet','Gulshan','Dhaka'],peninsula:['The Peninsula Chittagong','Laguna','GEC Circle','Chattogram'],radctg:['Radisson Blu Chattogram Bay View','The Exchange','Agrabad','Chattogram']};
-const SRC={city:'https://www.citybankplc.com/offers-and-rewards/bogo',amex:'https://americanexpress.com/en-bd/network/credit-cards/city-bank/citymaxx-card.html',ucb:'https://ucb.com.bd/reports/cards/important-information/faq-buy1-get-more-buffet-offer-aug-23-1.pdf',ibbl:'https://www.islamibankbd.com/offer/bogo',meghna:'https://www.meghnabank.com.bd/meghna-cards/BOGO',bracw:'https://bracbank.com/page/the-westin-dhaka',braci:'https://www.bracbank.com/en/page/intercontinental-dhaka',braca:'https://bracbank.com/page/amari-dhaka',bracl:'https://bracbank.com/page/le-mridien-dhaka',bankasia:'https://www.bangladeshmonitor.com.bd/en/bank-asia-crowne-plaza-dhaka-airport-jointly-offer-cardholder-privileges',ncc:'https://bd.linkedin.com/in/saikat-mahmud-b677752b',tbl:'https://tblbd.com/node/1123',gg:'https://goromgorom.com/offer-categories/foods-restaurants/',ebl:'https://www.thedailystar.net/node/3003261'};
+const HOT={amari:['Amari Dhaka','Amaya','Gulshan 2','Dhaka'],intercon:['InterContinental Dhaka','Elements','Shahbag','Dhaka'],westin:['The Westin Dhaka','Seasonal Tastes','Gulshan 2','Dhaka'],sheraton:['Sheraton Dhaka','Garden Kitchen','Banani','Dhaka'],renaissance:['Renaissance Dhaka Gulshan','Bahar','Gulshan Avenue','Dhaka'],panpac:['Pan Pacific Sonargaon','Café Bazar','Karwan Bazar','Dhaka'],raddhaka:['Radisson Blu Water Garden','Water Garden Brasserie','Airport Road','Dhaka'],holidayinn:['Holiday Inn Dhaka City Centre','Attitude','Tejgaon','Dhaka'],crowne:['Crowne Plaza Dhaka Gulshan','The Flair','Gulshan 2','Dhaka'],crowneair:['Crowne Plaza Dhaka Airport','Mosaic','Airport area','Dhaka'],sixseasons:['Six Seasons Hotel','Bunka','Gulshan 2','Dhaka'],lemeridien:['Le Méridien Dhaka','Latest Recipe','Nikunja 2','Dhaka'],regency:['Dhaka Regency Hotel & Resort','Grandiose','Nikunja 2','Dhaka'],theway:['The Way Dhaka','Top of The Way','Gulshan','Dhaka'],sarina:['Hotel Sarina','Buffet','Banani','Dhaka'],bestwestern:['Best Western Plus','Buffet','Dhaka','Dhaka'],lakeshore:['The Lakeshore Gulshan','Buffet','Gulshan','Dhaka'],hyatt:['Hyatt Place Dhaka Uttara','Buffet','Uttara','Dhaka'],peninsula:['The Peninsula Chittagong','Laguna','GEC Circle','Chattogram'],radctg:['Radisson Blu Chattogram Bay View','The Exchange','Agrabad','Chattogram']};
+const SRC={dslm:'https://www.thedailystar.net/business/organisation-news/news/le-meridien-dhaka-hosts-festive-ginger-treat-decoration-4354181',sarina:'https://menafn.com/1112094362/Hotel-Sarina-Dhaka-To-Celebrate-Christmas-With-Festive-Dining-Kids-Party',icbm:'https://bangladeshmonitor.com.bd/en/intercontinental-dhaka-celebrates-bangladeshi-cuisine-culture-with-grand-fe',regtbl:'https://www.bangladeshmonitor.com.bd/en/dhaka-regency-trust-bank-sign-deal-for-year-round-buffet-offer',hyatt:'https://menafn.com/1112105150/Hyatt-Place-Dhaka-Uttara-Unveils-10-Day-Long-Dhakaiya-Shad-Food-Festival',city:'https://www.citybankplc.com/offers-and-rewards/bogo',amex:'https://americanexpress.com/en-bd/network/credit-cards/city-bank/citymaxx-card.html',ucb:'https://ucb.com.bd/reports/cards/important-information/faq-buy1-get-more-buffet-offer-aug-23-1.pdf',ibbl:'https://www.islamibankbd.com/offer/bogo',meghna:'https://www.meghnabank.com.bd/meghna-cards/BOGO',bracw:'https://bracbank.com/page/the-westin-dhaka',braci:'https://www.bracbank.com/en/page/intercontinental-dhaka',braca:'https://bracbank.com/page/amari-dhaka',bracl:'https://bracbank.com/page/le-mridien-dhaka',bankasia:'https://www.bangladeshmonitor.com.bd/en/bank-asia-crowne-plaza-dhaka-airport-jointly-offer-cardholder-privileges',ncc:'https://bd.linkedin.com/in/saikat-mahmud-b677752b',tbl:'https://tblbd.com/node/1123',gg:'https://goromgorom.com/offer-categories/foods-restaurants/',ebl:'https://www.thedailystar.net/node/3003261'};
 const CITYC='Amex Platinum Reserve, Platinum, Gold · Visa Infinite · Mastercard World Elite credit',UCBC='Visa Signature, Platinum, Business credit',IBC='Mastercard World Khidmah & top-tier Khidmah',MGC='Platinum & Gold credit',BRPB='Premium Banking debit',EBC='Visa Platinum, Signature, Infinite credit';
 // [bank, eligible cards, hotel, free meals, note, reservation, src, seen(YYYY-MM or '')]
 const BUF=[
@@ -1515,33 +1654,53 @@ const BUF=[
  ['Dhaka Bank','Visa Signature credit','lemeridien',1,'Steak & seafood buffet, ৳4,999 nett per person','','gg',''],
  ['MTB','Credit cards','renaissance',2,'Buffet dinner','','gg',''],
  ['EBL',EBC,'holidayinn',1,'Ramadan listing','','ebl',''],['EBL',EBC,'intercon',1,'Ramadan listing','','ebl',''],['EBL',EBC,'raddhaka',1,'Ramadan listing','','ebl',''],['EBL',EBC,'radctg',1,'Ramadan listing','','ebl',''],['EBL',EBC,'sheraton',1,'Ramadan listing','','ebl','']
+,
+ ['EBL','Selected EBL cards','lemeridien',3,'Festive Buffet Brunch · ৳6,999 net per person · till 31 Dec','01766673443','dslm','2026-12'],
+ ['Any card','Any payment method','sarina',3,'Christmas buffet dinner, 24–25 Dec · ৳9,200 net','01701226757','sarina','2026-12'],
+ ['Partner banks','Selected partner bank cards','intercon',3,'Bangladeshi cuisine festival · ৳11,500 net per person','01713047698','icbm','2026-11'],
+ ['Trust Bank','Eligible Trust Bank cards','regency',3,'Buffet dinner every Thu, Fri & Sat, all year','01713332661','regtbl','2026-08'],
+ ['Islami Bank',IBC,'intercon',3,'Buy 1 Eat 4 · ৳10,500 net per person','01713047698','ibbl','2026-04'],
+ ['Partner banks','Selected bank cards','hyatt',3,'Dhakaiya Shad food festival','','hyatt','2026-12']
 ].map(([bank,cards,h,free,note,tel,src,seen])=>({bank,cards,h,free,note,tel,src,seen}));
+// hotel photos from City Bank's BOGO partner page
+const HIMG={amari:'AMARI_DHAKA',intercon:'INTERCONTINENTAL_DHAKA',westin:'THE_WESTIN_DHAKA',sheraton:'SHERATON_DHAKA',panpac:'PAN_PACIFIC_SONARGAON',raddhaka:'RADISSON_BLU_DHAKA_WATER_GARDEN',holidayinn:'HOLIDAY_INN_DHAKA',crowne:'CROWNE_PLAZA_DHAKA_GULSHAN',crowneair:'CROWNE_PLAZA_DHAKA_AIRPORT',sixseasons:'SIX_SEASONS_HOTEL',lemeridien:'LE_MERIDIEN_DHAKA',lakeshore:'LAKE_SHORE',radctg:'RADISSON_BLU_CHATTOGRAM_BAY_VIEW',peninsula:'THE_PENINSULA'};
+const himg=h=>HIMG[h]?`<img data-web src="https://www.citybankplc.com/offers-and-rewards/assets/bogo/${HIMG[h]}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">`:'';
+// Recent buy-1-get-3 windows at Sonargaon & Sheraton (ended — watch for the next one)
+const WATCH=[['sheraton','Bank Asia, DBBL, NCC, NRB, Trust Bank','Buy 1 Get 3 iftar & dinner (৳12,990)','Ramadan 2026','https://www.thedailystar.net/business/organisation-news/press-releases/news/westin-and-sheraton-announce-ramadan-dining-offers-partnership-bank-asia-4109366'],
+ ['sheraton','BRAC Bank (selected cards)','Buy 1 Get 3 buffet dinner','3–5 Jul 2026','https://www.bracbank.com/bn/page/b1g3-at-renowned-hotels-on-brac-banks-25th-year-anniversary'],
+ ['panpac','BRAC Bank Visa Infinite & Signature','Buy 1 Get 3','First 15 days of Ramadan','https://www.bracbank.com/en/page/b1g3-offer-at-pan-pacific-sonargaon'],
+ ['panpac','City Bank, Islami Bank, UCB & more','Buy 1 Get 1 buffet, all year','Running now','https://www.islamibankbd.com/offer/bogo'],
+ ['sheraton','Islami Bank Khidmah, City Bank Amex Platinum','Buy 1 Get 1 · ৳9,450–9,950 net','Running now','https://www.islamibankbd.com/offer/bogo']];
 const BBANKS=[...new Set(BUF.map(b=>b.bank))];
 const fresh=b=>{if(!b.seen)return false;const[y,m]=b.seen.split('-').map(Number);return(TODAY.getFullYear()-y)*12+(TODAY.getMonth()+1-m)<=6};
 const st3={banks:new Set(),g:4,city:'all'};
 const payFor=(g,free)=>Math.ceil(g/(1+free));
 const offTxt=f=>f===1?'Buy 1 Get 1':`Buy 1 Get ${f}`;
 function buffetView(){if(!st3.banks.size&&WALLET.banks.length)st3.banks=new Set(BBANKS.filter(b=>hasBank(b)));document.title='Card-wise hotel buffet offers in Bangladesh — getkomprice';
-  const pool=BUF.filter(b=>(!st3.banks.size||st3.banks.has(b.bank))&&(st3.city==='all'||HOT[b.h][3]===st3.city));
+  const pool=BUF.filter(b=>(!st3.banks.size||st3.banks.has(b.bank)||b.bank==='Any card')&&(st3.city==='all'||HOT[b.h][3]===st3.city));
   const byH={};for(const b of pool)(byH[b.h]=byH[b.h]||[]).push(b);
   const hs=Object.keys(byH).map(h=>{const L=byH[h].sort((a,b)=>b.free-a.free||fresh(b)-fresh(a));return{h,L,best:L[0]}}).sort((a,b)=>payFor(st3.g,a.best.free)-payFor(st3.g,b.best.free)||b.L.length-a.L.length);
   const hotelsAll=[...new Set(BUF.map(b=>b.h))].filter(h=>st3.city==='all'||HOT[h][3]===st3.city);
   const cell=(h,bk)=>{const m=BUF.filter(b=>b.h===h&&b.bank===bk).sort((a,b)=>b.free-a.free)[0];return m?`<td class="n" style="background:${m.free>=3?'var(--y)':m.free===2?'var(--ps)':'var(--bs)'};color:${m.free>=3?'#121218':'inherit'};font-weight:700;${fresh(m)?'':'opacity:.55'}">1+${m.free}</td>`:'<td class="n mut">·</td>'};
-  app.innerHTML=`<section class="band hero" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap"><span class="pill"><span class="dot"></span>${BUF.length} card offers · ${Object.keys(HOT).length} hotels · ${BBANKS.length} banks</span><h1>Buffet math: pay for 1, feed the squad.</h1><p class="lead" style="margin:0">Pick the cards in your wallet and your squad size. We show which hotel buffet costs you the fewest meals — tracked from bank and hotel offer pages.</p></div></section>
-  <section class="band"><div class="wrap">
-   <div class="panel"><div class="sec"><h3 style="font-size:20px">Cards in my wallet</h3><button class="btn o sm" id="bclr">${st3.banks.size?'Clear':'Showing all banks'}</button></div>
+  const B3=BUF.filter(b=>b.free>=3&&fresh(b)).sort((a,b)=>String(b.seen).localeCompare(String(a.seen)));
+  app.innerHTML=fxHero('Buy 1 Get 3 · live now','Pay for 1, <em>feed 4.</em>','Five-star buffet offers by card — the newest buy-one-get-three deals first, then every hotel ranked for your squad.',[[B3.length,'B1G3 deals live'],[Object.keys(HOT).length,'hotels'],[BBANKS.length,'banks & cards']])+`
+  <section class="band fxs"><div class="wrap"><div class="fxsec"><div><span class="fxtag y">Hot right now</span><h2>Buy 1 Get 3 deals</h2></div></div>
+  <div class="b3">${B3.map(b=>{const[hn,rest,area]=HOT[b.h];return `<div class="b3c gc rv"><div class="b3p">${himg(b.h)}<span class="b3x">1+3</span></div><div class="b3b"><b>${esc(hn)}</b><small>${esc(rest)} · ${esc(area)}</small><div class="b3n">${esc(b.note)}</div><div class="mut">${esc(b.bank)} · ${esc(b.cards)}</div><div class="tix-f">${b.tel?`<a class="fxb sm" href="tel:${b.tel.replace(/\D/g,'')}">Call ${esc(b.tel)}</a>`:'<span></span>'}<a href="${SRC[b.src]}" target="_blank" rel="noopener">Source ↗</a></div></div></div>`}).join('')}</div>
+  <div class="fxsec"><div><span class="fxtag">Watchlist</span><h2>Pan Pacific Sonargaon &amp; Sheraton</h2><p class="mut">Their buy-1-get-3 runs come in short windows. Here’s what’s on now and the last B1G3 windows to watch for.</p></div></div>
+  <div class="wl">${WATCH.map(([h,bk,o,when,u])=>`<a class="wli gc rv ${when==='Running now'?'on':''}" href="${u}" target="_blank" rel="noopener"><span class="wlp">${himg(h)}</span><span><b>${esc(HOT[h][0])}</b><small>${esc(bk)}</small><span class="wlo">${esc(o)}</span></span><span class="tt ${when==='Running now'?'live':''}">${esc(when)}</span></a>`).join('')}</div></div></section>`+`
+  <section class="band" style="padding-top:0"><div class="wrap">
+   <div class="glass"><div class="sec"><h3 style="font-size:20px">Cards in my wallet</h3><button class="btn o sm" id="bclr">${st3.banks.size?'Clear':'Showing all banks'}</button></div>
     <div class="sug">${BBANKS.map(b=>`<button class="chip ${st3.banks.has(b)?'on':''}" data-bk="${esc(b)}">${esc(b)}</button>`).join('')}</div>
     <div class="filters" style="margin-bottom:0"><span class="mut">Squad size</span><div class="seg" id="bg">${[2,3,4,6].map(n=>`<button data-g="${n}" class="${st3.g===n?'on':''}">${n}</button>`).join('')}</div>
     <span class="mut">City</span><div class="seg" id="bc">${[['all','All'],['Dhaka','Dhaka'],['Chattogram','Chattogram']].map(([k,t])=>`<button data-c="${k}" class="${st3.city===k?'on':''}">${t}</button>`).join('')}</div></div></div>
    <h2 style="margin-top:28px">${hs.length?`Best buffets for ${st3.g} with ${st3.banks.size?'your cards':'any card'}`:'No buffet deals for these cards yet'}</h2>
-   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">${hs.map(({h,L,best},i)=>{const[hn,rest,area,city]=HOT[h],p=payFor(st3.g,best.free),sv=Math.round((1-p/st3.g)*100);
-    return `<div class="offer"><div class="pic ${['g-tablets','g-phones','g-kitchen','g-washer','g-monitors','g-acc'][i%6]}" style="height:118px;align-items:end;justify-items:start;padding:14px;text-align:left"><div><div style="font:700 19px Sora">${esc(hn)}</div><div style="opacity:.9;font-size:13px">${esc(rest)} · ${esc(area)}${city!=='Dhaka'?', '+esc(city):''}</div></div></div>
-     <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="big">Pay for ${p} of ${st3.g}</span><span class="bdg b-y">${sv}% off</span></div>
+   <div class="hgrid">${hs.map(({h,L,best},i)=>{const[hn,rest,area,city]=HOT[h],p=payFor(st3.g,best.free),sv=Math.round((1-p/st3.g)*100);
+    return `<div class="hcard gc rv"><div class="hc-p">${himg(h)}<span class="hc-sh"></span><span class="hc-x">1+${best.free}</span><div class="hc-t"><b>${esc(hn)}</b><small>${esc(rest)} · ${esc(area)}${city!=='Dhaka'?', '+esc(city):''}</small></div></div>
+     <div class="hc-b"><div class="hc-pay"><b>Pay for ${p} of ${st3.g}</b><span class="tt live">${sv}% off</span></div>
      <div><b>${esc(best.bank)}</b> · ${offTxt(best.free)}${best.note?` <span class="mut">· ${esc(best.note)}</span>`:''}</div>
-     <div class="mut">Cards: ${esc(best.cards)}</div>
-     ${best.tel?`<div class="mut">Reservation: <b style="color:var(--ink)">${esc(best.tel)}</b></div>`:''}
-     <div>${L.slice(1).map(o=>`<span class="bdg ${o.free>1?'b-p':'b-b'}">${esc(o.bank)} 1+${o.free}</span>`).join('')}</div>
-     <div class="note">${fresh(best)?`Seen on <a href="${SRC[best.src]}" target="_blank" rel="noopener">bank page</a> · ${best.seen}`:`<span class="end">Check before going</span> · <a href="${SRC[best.src]}" target="_blank" rel="noopener">source</a>${best.seen?' dated '+best.seen:', date not stated'}`}</div></div>`}).join('')}</div>
+     <div class="mut" style="font-size:13px">Cards: ${esc(best.cards)}</div>
+     <div class="hc-o">${L.slice(1,6).map(o=>`<span>${esc(o.bank)} 1+${o.free}</span>`).join('')}</div>
+     <div class="tix-f">${best.tel?`<a class="fxb sm" href="tel:${best.tel.replace(/\D/g,'')}">Reserve · ${esc(best.tel)}</a>`:'<span></span>'}<a href="${SRC[best.src]}" target="_blank" rel="noopener">${fresh(best)?'Source · '+best.seen:'Check first ↗'}</a></div></div></div>`}).join('')}</div>
    <div class="panel" style="margin-top:28px"><h3 style="font-size:20px">Card × hotel heat map</h3><p class="mut" style="margin:4px 0 12px">1+1 = buy one get one. Yellow cells feed the most people. Faded cells are older listings to double-check.</p>
     <div class="scroll"><table style="min-width:${180+BBANKS.length*86}px"><thead><tr><th>Hotel</th>${BBANKS.map(b=>`<th class="n">${esc(b)}</th>`).join('')}</tr></thead><tbody>${hotelsAll.map(h=>`<tr><td><b>${esc(HOT[h][0])}</b></td>${BBANKS.map(b=>cell(h,b)).join('')}</tr>`).join('')}</tbody></table></div></div>
    <div class="duo" style="margin-top:20px"><div class="panel"><h3 style="font-size:20px">How tracking works</h3><p class="mut" style="margin-bottom:0">In the live version a crawler re-reads every bank’s offer page and each hotel’s promotions page daily, and pulls public posts from bank and hotel Facebook pages through Meta’s official API. AI turns each post into a clean record — hotel, bank, eligible cards, 1+1/1+2/1+3, dates, price — and flags when an offer disappears.</p></div>
@@ -1550,7 +1709,7 @@ function buffetView(){if(!st3.banks.size&&WALLET.banks.length)st3.banks=new Set(
   app.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk;st3.banks.has(k)?st3.banks.delete(k):st3.banks.add(k);buffetView()});
   $('#bclr').onclick=()=>{st3.banks.clear();buffetView()};
   $('#bg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){st3.g=+b.dataset.g;buffetView()}};
-  $('#bc').onclick=e=>{const b=e.target.closest('[data-c]');if(b){st3.city=b.dataset.c;buffetView()}}}
+  $('#bc').onclick=e=>{const b=e.target.closest('[data-c]');if(b){st3.city=b.dataset.c;buffetView()}};fxWire()}
 const buffetCount=bankName=>{const k={'City Bank':'City Bank','BRAC Bank':'BRAC Bank','Eastern Bank (EBL)':'EBL','Bank Asia':'Bank Asia','Mutual Trust Bank':'MTB'}[bankName];return k?new Set(BUF.filter(b=>b.bank===k).map(b=>b.h)).size:0};
 
 // ---------- WALLET (cards, MFS, SIMs) ----------
@@ -1599,36 +1758,42 @@ const XOFF=[
  ['Robi','sim','Robi Elite: 15% off dining, 20% off spa at Radisson Blu Chattogram Bay View','20%','2026-12-31','https://www.robi.com.bd']
 ].map(([brand,kind,title,val,end,url],i)=>({id:'x'+i,brand,kind,title,val,end,url}));
 const xok=o=>endOf(o)>new Date()&&(o.kind==='mfs'?hasMfs(o.brand):hasSim(o.brand));
-function xCard(o){const d=Math.floor((endOf(o)-new Date())/DAY);return `<div class="offer"><span class="otype ${o.kind==='mfs'?'t-coupon':'t-bank'}">${o.kind==='mfs'?'Mobile wallet':'SIM perk'}</span><div class="big">${esc(o.val)}</div><div><b>${esc(o.brand)}</b> — ${esc(o.title)}</div><div class="${d<3?'end':'mut'}">${d}d left</div><a class="btn o sm" href="${o.url}" target="_blank" rel="noopener">Official page</a></div>`}
+function xCard(o){const d=Math.floor((endOf(o)-new Date())/DAY),m=o.kind==='mfs';return `<div class="tix gc rv" style="--c1:${m?'#e2136e':'#0ea5e9'};--c2:${m?'#ff5fa2':'#6366f1'}"><div class="tix-l"><span class="tix-app">${m?'Wallet':'SIM perk'}</span><b style="font-size:20px">${esc(o.val)}</b><small>${esc(o.brand)}</small></div><div class="tix-r"><div class="tix-who">${esc(o.title)}</div><div class="tix-f"><span class="tt ${d<3?'hot':''}">${d}d left</span><a class="fxb sm" href="${o.url}" target="_blank" rel="noopener">Official page →</a></div></div></div>`}
 
 // ---------- TELCO data packs (sample prices) ----------
-const OPS={Grameenphone:'g-phones',Robi:'g-acc',Airtel:'g-tablets',Banglalink:'g-watches',Teletalk:'g-monitors'};
-const PACKS=[['Grameenphone',2,3,69],['Grameenphone',6,7,199],['Grameenphone',15,7,299],['Grameenphone',30,30,599],['Grameenphone',50,30,799],['Grameenphone',100,30,1199],
- ['Robi',3,3,79],['Robi',8,7,199],['Robi',20,7,349],['Robi',35,30,599],['Robi',60,30,849],['Robi',120,30,1299],
- ['Airtel',3,3,69],['Airtel',10,7,199],['Airtel',25,7,349],['Airtel',40,30,599],['Airtel',70,30,849],
- ['Banglalink',4,3,79],['Banglalink',12,7,229],['Banglalink',25,7,329],['Banglalink',40,30,579],['Banglalink',80,30,899],['Banglalink',150,30,1299],
- ['Teletalk',10,7,149],['Teletalk',30,30,398],['Teletalk',60,30,598]].map(([op,gb,days,price],i)=>({id:'k'+i,op,gb,days,price,per:price/gb}));
-const st4={days:0,min:0};
+const OPS={Grameenphone:['#00a3e0','#0059b3','GP'],Robi:['#e4002b','#9b0021','Robi'],Airtel:['#ff1f3d','#b3001b','airtel'],Banglalink:['#ff7a00','#e04e00','BL'],Teletalk:['#3fb950','#0f7a2a','TT']};
+// [operator, GB (0 = unlimited), days, price ৳, note, source]
+const PSRC={obs:'https://observerbd.com/news/586298',gpl:'https://www.tbsnews.net/bangladesh/telecom/grameenphone-launches-countrys-first-speed-based-unlimited-internet-packs-962026',gpd:'https://en.prothomalo.com/corporate/0mb9yfti25',air:'https://bd.airtel.com/en/personal/internet/internet-packages/unlimited-internet',air2:'https://bd.airtel.com/en/personal/internet/internet-packages/50-gb-800-min-30-days',air3:'https://bd.airtel.com/en/personal/internet/internet-packages/unlimited-internet-269-tk',robi:'https://smartupworld.com/robi-internet-offer-best-internet-offers-best-internet-packages/',robi2:'https://smartupworld.com/?p=12927',blho:'https://www.dhakatribune.com/business/409054/banglalink-launches-first-of-its-kind-home',blf:'https://digibanglatech.news/167171',tt:'https://www.bssnews.net/others/413333',ttp:'https://www.bssnews.net/business/404116/news'};
+const PACKS=[['Grameenphone',1,7,48,'','obs'],['Grameenphone',2,7,69,'','obs'],['Grameenphone',0,1,78,'Limitless · up to 15 Mbps','gpd'],['Grameenphone',0,7,269,'Limitless · up to 10 Mbps','gpl'],['Grameenphone',0,30,899,'Limitless · up to 10 Mbps','gpl'],['Grameenphone',0,30,998,'Limitless · up to 15 Mbps','gpl'],
+ ['Banglalink',1,3,17,'','obs'],['Banglalink',2,7,32,'','obs'],['Banglalink',5,15,65,'','obs'],['Banglalink',10,30,109,'','obs'],['Banglalink',36,30,348,'Home Office pack · 30GB for meeting apps','blho'],['Banglalink',60,30,1198,'Family pack + 600 min','blf'],
+ ['Airtel',4,7,98,'','air3'],['Airtel',40,7,248,'','air3'],['Airtel',100,30,798,'','air2'],['Airtel',50,30,899,'+ 800 min','air2'],['Airtel',0,1,88,'Unlimited, full speed','air'],['Airtel',0,7,238,'Unlimited, full speed','air'],['Airtel',0,30,848,'Unlimited, full speed','air'],
+ ['Robi',3,7,98,'','robi'],['Robi',30,7,248,'','robi2'],
+ ['Teletalk',20,30,229,'Students & freelancers','tt'],['Teletalk',15,30,201,'Professional package','ttp'],['Teletalk',35,30,362,'Professional package','ttp'],['Teletalk',65,30,449,'Professional package','ttp']
+].map(([op,gb,days,price,note,src],i)=>({id:'k'+i,op,gb,days,price,note,src:PSRC[src],per:gb?price/gb:0,unl:!gb}));
+const st4={days:0,min:0,op:''};
 function telcoView(){document.title='Compare mobile data packs in Bangladesh — GP, Robi, Airtel, Banglalink, Teletalk — getkomprice';
-  const L=PACKS.filter(k=>hasSim(k.op)&&(!st4.days||k.days===st4.days)&&k.gb>=st4.min).sort((a,b)=>a.per-b.per),top=L.slice(0,8),mx=top.length?top[top.length-1].per:1;
-  const perks=XOFF.filter(o=>o.kind==='sim'&&xok(o));
-  app.innerHTML=`<section class="band hero" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap"><span class="pill"><span class="dot"></span>${Object.keys(OPS).length} operators · ${PACKS.length} packs</span><h1>Data packs, ranked by ৳ per GB.</h1><p class="lead" style="margin:0">Every operator’s internet packs side by side. Pick validity and how much data you need — we sort by what each GB really costs you.</p></div></section>
-  <section class="band"><div class="wrap">
-   <div class="filters" style="margin-top:0"><span class="mut">Validity</span><div class="seg" id="kd">${[[0,'All'],[3,'3 days'],[7,'7 days'],[30,'30 days']].map(([v,t])=>`<button data-d="${v}" class="${st4.days===v?'on':''}">${t}</button>`).join('')}</div>
-    <label class="tg">At least <input class="inp" id="kmin" type="number" min="0" max="150" value="${st4.min}" style="width:90px"> GB</label>
-    <button class="btn o sm" data-wallet>${WALLET.sims.length?'My SIMs: '+esc(WALLET.sims.join(', ')):'Filter by my SIMs'}</button></div>
-   ${L.length?`<div class="duo"><div class="panel"><h3 style="font-size:20px">Cheapest per GB</h3><p class="mut" style="margin:4px 0 14px">৳ per GB, lower is better.</p>
-    <div class="spread">${top.map((k,i)=>`<div class="srow ${i===0?'lo':''}"><span class="nm">${esc(k.op)} ${k.gb}GB/${k.days}d</span><span class="tr"><span class="fl" style="width:${Math.max(8,k.per/mx*100).toFixed(1)}%"></span></span><span class="v">৳${k.per.toFixed(1)}</span></div>`).join('')}</div></div>
-    <div class="panel"><div class="who" style="color:var(--p2);font-weight:700;font-size:13px">Best value</div><div class="big" style="margin-top:6px">${esc(L[0].op)} ${L[0].gb}GB · ${L[0].days} days</div><div class="price" style="font-size:40px">${tk(L[0].price)}</div><div class="mut">৳${L[0].per.toFixed(1)} per GB${L[1]?` · ${Math.round((1-L[0].per/L[L.length-1].per)*100)}% cheaper per GB than the priciest match`:''}</div>
-     <p class="note" style="margin-top:14px">Live version: buy or recharge in one tap with bKash or Nagad.</p></div></div>
-   <div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${L.map((k,i)=>`<div class="card" style="gap:6px"><div class="pic ${OPS[k.op]}" style="height:84px;place-items:center"><b style="font:700 26px Sora">${k.gb} GB</b></div><div class="brand">${esc(k.op)}</div><div class="price">${tk(k.price)}</div><div class="mut">${k.days} days · ৳${k.per.toFixed(1)}/GB</div>${i===0?'<span class="bdg b-y">Best value</span>':''}</div>`).join('')}</div>`
-   :'<div class="empty">No packs match. Try a shorter validity or less data.</div>'}
-   <p class="note" style="margin-top:14px">Pack prices here are sample data for the demo; operators change packs often.</p>
-   <h2 style="margin-top:32px">SIM loyalty perks</h2><p class="mut" style="margin-top:-6px">Live GPStar and Robi Elite partner discounts, from the operators’ own pages.</p>
-   ${perks.length?`<div class="grid">${perks.map(xCard).join('')}</div>`:'<div class="empty">No perks for your SIMs right now.</div>'}
+  const base=PACKS.filter(k=>hasSim(k.op)&&(!st4.op||k.op===st4.op)&&(!st4.days||(st4.days===99?k.unl:k.days===st4.days))),L=base.filter(k=>!k.unl&&k.gb>=st4.min).sort((a,b)=>a.per-b.per),U=base.filter(k=>k.unl).sort((a,b)=>a.price/a.days-b.price/b.days),mx=L.length?L[Math.min(L.length,8)-1].per:1;
+  const perks=XOFF.filter(o=>o.kind==='sim'&&xok(o)),b=L[0];
+  const pk=(k,i)=>{const[c1,c2,ab]=OPS[k.op];return `<div class="pkc gc rv" style="--c1:${c1};--c2:${c2}"><div class="pk-h"><span class="pk-op">${ab}</span><span class="pk-d">${k.days===1?'24 hours':k.days+' days'}</span></div>
+    <div class="pk-gb">${k.unl?'∞':k.gb}<small>${k.unl?'Unlimited':'GB'}</small></div><div class="pk-p">${tk(k.price)}</div><div class="mut" style="font-size:12.5px">${k.unl?'৳'+(k.price/k.days).toFixed(0)+' per day':'৳'+k.per.toFixed(1)+' per GB'}${k.note?' · '+esc(k.note):''}</div>
+    <div class="tix-f">${i===0&&!k.unl?'<span class="tt live">Best ৳/GB</span>':'<span></span>'}<a href="${k.src}" target="_blank" rel="noopener">Source ↗</a></div></div>`};
+  app.innerHTML=fxHero('Data packs · 5 operators','Data packs, <em>ranked by ৳ per GB</em>','Real pack prices from operator pages and press releases. Filter by validity, operator and how much you need.',[[PACKS.length,'packs'],[Object.keys(OPS).length,'operators'],[PACKS.filter(k=>k.unl).length,'unlimited packs']])+`
+  <section class="band fxs"><div class="wrap">
+   <div class="opbar">${[['','All'],...Object.keys(OPS).map(o=>[o,o])].map(([o,t])=>`<button type="button" class="opb ${st4.op===o?'on':''}" data-op="${o}" ${o?`style="--c1:${OPS[o][0]};--c2:${OPS[o][1]}"`:''}>${o?`<i>${OPS[o][2]}</i>`:''}${t}</button>`).join('')}</div>
+   <div class="filters" style="margin:14px 0 0">${fxSeg([[0,'All'],[1,'24h'],[3,'3 days'],[7,'7 days'],[15,'15 days'],[30,'30 days'],[99,'Unlimited']],st4.days,'data-d')}
+    <label class="tg">At least <input class="inp" id="kmin" type="number" min="0" max="150" value="${st4.min}" style="width:80px"> GB</label>
+    <button class="fxb ghost dk sm" data-wallet>${WALLET.sims.length?'My SIMs: '+esc(WALLET.sims.join(', ')):'Filter by my SIMs'}</button></div>
+   ${b?`<div class="lgrid" style="margin-top:20px"><div class="win gc"><span class="fxtag y">Best value</span><div class="win-n">${esc(b.op)} ${b.gb} GB · ${b.days} days</div><div class="win-p"><b>${tk(b.price)}</b><span>৳${b.per.toFixed(1)} per GB</span></div><a class="fxb sm" href="${b.src}" target="_blank" rel="noopener">See the pack ↗</a></div>
+    <div class="glass"><span class="fxtag">Cheapest per GB</span><div class="rank" style="margin-top:10px">${L.slice(0,8).map((k,i)=>`<div class="rk mini ${i===0?'top':''}"><span class="rk-i" style="background:linear-gradient(135deg,${OPS[k.op][0]},${OPS[k.op][1]})">${OPS[k.op][2]}</span><span class="rk-n"><b>${k.gb} GB · ${k.days}d</b><small>${esc(k.op)} · ${tk(k.price)}</small></span><span class="rk-b"><i style="width:${Math.max(8,100-k.per/mx*80).toFixed(1)}%"></i></span><span class="rk-v"><b>৳${k.per.toFixed(1)}</b><small>/GB</small></span></div>`).join('')}</div></div></div>`:''}
+   ${L.length?`<div class="fxsec"><div><span class="fxtag">By volume</span><h2>${L.length} data packs</h2></div></div><div class="pkg">${L.map(pk).join('')}</div>`:''}
+   ${U.length?`<div class="fxsec"><div><span class="fxtag">No cap</span><h2>Unlimited &amp; speed-based packs</h2></div></div><div class="pkg">${U.map(pk).join('')}</div>`:''}
+   ${!L.length&&!U.length?'<div class="empty">No packs match. Try another validity or operator.</div>':''}
+   <p class="note" style="margin-top:14px">Prices from operator pages and press coverage in 2026. Operators change packs often and some are for specific users (students, professionals) — confirm in the operator app before buying.</p>
+   ${perks.length?`<div class="fxsec"><div><span class="fxtag">Loyalty</span><h2>SIM perks</h2></div></div><div class="tixg">${perks.map(xCard).join('')}</div>`:''}
   </div></section>`;
-  $('#kd').onclick=e=>{const b=e.target.closest('[data-d]');if(b){st4.days=+b.dataset.d;telcoView()}};
-  $('#kmin').onchange=e=>{st4.min=Math.max(0,+e.target.value||0);telcoView()}}
+  app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{st4.days=+x.dataset.d;telcoView()});
+  app.querySelectorAll('[data-op]').forEach(x=>x.onclick=()=>{st4.op=x.dataset.op;telcoView()});
+  $('#kmin').onchange=e=>{st4.min=Math.max(0,+e.target.value||0);telcoView()};fxWire()}
 
 // ---------- BIKE COMPARE ----------
 const st5={ids:['r15v4','hcbr150','yr15m']};
@@ -1857,6 +2022,18 @@ function heroCarousel(){const root=$('#hcar');if(!root)return;const sl=[...root.
   root.onmouseenter=()=>{clearInterval(t);root.classList.add('paused')};root.onmouseleave=play;root.addEventListener('focusin',()=>{clearInterval(t);root.classList.add('paused')});
   let x0=null;root.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});root.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1));play()}x0=null});
   show(0);play()}
+
+// ---------- FX helpers: hero, spotlight cards, reveal ----------
+const fxHero=(kick,title,lead,kpis,extra='')=>`<section class="fxh"><span class="fxa a1"></span><span class="fxa a2"></span><span class="fxa a3"></span><span class="fxg"></span><div class="wrap fxh-in">
+  <span class="fxk"><i></i>${kick}</span><h1>${title}</h1>${lead?`<p>${lead}</p>`:''}
+  ${kpis&&kpis.length?`<div class="fxkp">${kpis.map(([n,t])=>`<span><b data-count="${typeof n==='number'?n:''}">${typeof n==='number'?n.toLocaleString('en-IN'):n}</b>${t}</span>`).join('')}</div>`:''}${extra}</div></section>`;
+function fxWire(root){root=root||app;
+  root.querySelectorAll('[data-count]').forEach(el=>{const v=+el.dataset.count;if(!v||RM)return;const t0=performance.now(),d=900;const f=n=>{const k=Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e).toLocaleString('en-IN');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+  root.querySelectorAll('.rv').forEach((el,i)=>{el.style.setProperty('--d',(i%12)*45+'ms');if(io&&!RM)io.observe(el);else el.classList.add('in')});
+  root.querySelectorAll('[data-copy]').forEach(b=>{if(b._c)return;b._c=1;b.addEventListener('click',()=>{try{navigator.clipboard.writeText(b.dataset.copy)}catch(e){}const t=b.textContent;b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1400)})})}
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.gc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+const fxSeg=(items,on,attr)=>`<div class="fxseg">${items.map(([k,t,n])=>`<button type="button" class="${String(k)===String(on)?'on':''}" ${attr}="${esc(String(k))}">${t}${n!=null?`<span>${n}</span>`:''}</button>`).join('')}</div>`;
 // ---------- search: big ask box -> results table ----------
 const goSearch=q=>{q=String(q||'').trim().slice(0,200);if(q)location.hash='s-'+encodeURIComponent(q)};
 function listen(btn,cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!btn)return;
