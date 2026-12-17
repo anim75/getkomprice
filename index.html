@@ -988,6 +988,38 @@ body[data-r=home] .hbar .sbox,body[data-r=s] .hbar .sbox{display:none}
 .fxseg>.on,.fxseg.dk>.on:hover{color:#fff!important;background:linear-gradient(135deg,#3b5bff,#7a5cff)!important;box-shadow:0 6px 16px rgba(59,91,255,.35)}
 @media(max-width:760px){.desk-t>*{white-space:nowrap}.dt td.n[data-l]{display:inline-flex;flex-direction:column;gap:1px;margin-right:6px}.dt td.n[data-l]::before{content:attr(data-l);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.5)}.dper{min-width:0}.dper i{display:none}}
 @media(max-width:760px){.desk .dt tr.best td{background:none!important;box-shadow:none!important}.desk .dt tr.best{background:rgba(255,211,60,.12)}}
+
+/* v11: first screen = banner + search; cool shop table */
+.kh{min-height:calc(100svh - 64px);display:flex;flex-direction:column}
+.kh .kwrap{flex:1;display:flex;flex-direction:column}
+.kask{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0 auto!important;padding:clamp(28px,5vh,56px) 0}
+.kask .abox.gem{padding:12px 12px 12px 24px}.kask .abox.gem textarea{height:34px;line-height:34px;font-size:17px}
+.kscroll{align-self:center;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);text-decoration:none}
+.kscroll i{width:22px;height:34px;border:2px solid rgba(59,91,255,.4);border-radius:12px;position:relative}.kscroll i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:3px;background:#3b5bff;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@media(max-width:760px){.kh{min-height:0}.kask{padding:18px 16px}.kscroll{display:none}}
+.shx .sec{align-items:flex-end}.hxl{display:flex;gap:6px;flex-wrap:wrap}
+.shx .tcard{border:0;border-radius:28px;padding:10px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(59,91,255,.45),rgba(155,92,255,.25),rgba(255,211,60,.45)) border-box;border:1.5px solid transparent;box-shadow:0 30px 70px rgba(59,91,255,.12)}
+.shx .mtab{border-collapse:separate;border-spacing:0 8px;min-width:1040px}
+.shx .mtab thead th{position:sticky;top:0;background:none;border:0;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:10px 12px}
+.shx .mtab thead th.st{color:#fff;background:linear-gradient(135deg,#3b5bff,#7a5cff);border-radius:14px 14px 0 0;box-shadow:0 -6px 20px rgba(59,91,255,.35)}
+.shx .mtab tbody td{background:var(--card);border-top:1px solid rgba(59,91,255,.1);border-bottom:1px solid rgba(59,91,255,.1);padding:12px;transition:background .25s}
+.shx .mtab tbody td:first-child{border-left:1px solid rgba(59,91,255,.1);border-radius:18px 0 0 18px}.shx .mtab tbody td:last-child{border-right:1px solid rgba(59,91,255,.1);border-radius:0 18px 18px 0}
+.shx .mtab tbody tr{transition:transform .25s,box-shadow .25s;border-radius:18px}
+.shx .mtab tbody tr:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(59,91,255,.14)}.shx .mtab tbody tr:hover td{background:color-mix(in srgb,#3b5bff 4%,var(--card))}
+.shx .mtab td.st{background:linear-gradient(180deg,rgba(59,91,255,.1),rgba(122,92,255,.08))!important;border-left:1.5px solid rgba(59,91,255,.35)!important;border-right:1.5px solid rgba(59,91,255,.35)!important}
+.shx .mtab tbody tr:last-child td.st{border-radius:0 0 14px 14px}
+.hx{display:inline-block;min-width:64px;text-align:center;font-weight:700;font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(19,17,25,.04);color:var(--mut)}
+.hx.h0{background:linear-gradient(135deg,#ffd33c,#ffb020);color:#131119;box-shadow:0 6px 16px rgba(255,176,32,.35)}
+.hx.h1{background:rgba(16,185,129,.13);color:#059669}.hx.h2{background:rgba(245,158,11,.15);color:#b45309}.hx.h3{background:rgba(239,68,68,.12);color:#dc2626}
+.shx .mcat b{font-size:15px}.shx .mci.mpic{width:52px;height:52px;border-radius:14px;box-shadow:0 6px 16px rgba(19,17,25,.08)}
+.shx .mtab td .btn{border-radius:999px;background:linear-gradient(135deg,#3b5bff,#7a5cff);color:#fff;border:0;box-shadow:0 6px 16px rgba(59,91,255,.3);transition:transform .2s,box-shadow .2s}
+.shx .mtab td .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(59,91,255,.45)}
+.shx .mtab td:nth-last-child(2) b{font:700 16px Sora,system-ui;color:#3b5bff}
+@media(max-width:760px){.kh{min-height:calc(100svh - 128px)}.kask .abox.gem{display:flex!important;padding:8px 8px 8px 16px}.kask .abox.gem .livep{display:none}.kscroll{display:flex}.mbar{transition:transform .35s,opacity .35s}.mbar.away{transform:translateY(140%);opacity:0;pointer-events:none}}
+.kh .kwrap{width:100%;align-self:stretch}.kh .hcar{flex:none;align-self:stretch}
+.shx .mtab{min-width:980px}.shx .mtab tbody td{padding:10px 8px}.shx .mtab thead th{padding:10px 8px}.hx{min-width:56px;padding:6px 8px}
+.shx .mtab td:nth-last-child(3){font-size:13px;max-width:130px}.shx .mtab tbody td:first-child{padding-left:12px}.shx .mtab tbody td:last-child{padding-right:12px}
 /* getkomprice brand logo */
 .logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
 .logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -1463,7 +1495,7 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
     const avg=Object.fromEntries(Object.entries(idx).map(([k,a])=>[k,a.reduce((x,y)=>x+y,0)/a.length]));
     const best=Object.entries(win).sort((a,b)=>b[1]-a[1])[0];const bc={};for(const p of L)bc[p.brand]=(bc[p.brand]||0)+1;
     return{c,n:L.length,from:Math.min(...L.map(lowest)),best:best&&{sid:best[0],k:best[1]},avg,shops:Object.keys(idx).length,brands:Object.entries(bc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}});
-  const cell=(r,id)=>{const v=r.avg[id];if(v==null)return '<td class="n mut">—</td>';if(r.shops<2)return '<td class="n"><span class="only">Only shop tracked</span></td>';return v<0.005?'<td class="n"><span class="bdg b-y">Lowest</span></td>':`<td class="n">+${(v*100).toFixed(1)}%</td>`};
+  const cell=(r,id)=>{const v=r.avg[id];if(v==null)return '<td class="n"><span class="hx">—</span></td>';if(r.shops<2)return '<td class="n"><span class="only">Only shop tracked</span></td>';if(v<0.005)return '<td class="n"><span class="hx h0">★ Lowest</span></td>';const h=v<0.02?1:v<0.04?2:3;return `<td class="n"><span class="hx h${h}">+${(v*100).toFixed(1)}%</span></td>`};
   app.innerHTML=`${!full?'':`<section class="kh"><div class="kwrap">
    <div class="hcar" id="hcar" aria-roledescription="carousel" aria-label="Featured">
     <div class="hc-track">${SLIDES.map(([k,href,alt],i)=>`<a class="hc-slide${i?'':' on'}" href="${href}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" ${i?'aria-hidden="true" tabindex="-1"':''}><picture><img src="banners/${k}-w.jpg" alt="${esc(alt)}" width="3060" height="708" decoding="async" ${i?'loading="lazy"':'fetchpriority="high"'}></picture></a>`).join('')}</div>
@@ -1471,9 +1503,9 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
    <div class="kask"><h1 class="ahh"><span data-i="h1">What do you want to buy</span> <mark>কম দামে</mark>?</h1>
    <form class="abox gem" id="hsf"><span class="glit" aria-hidden="true">${'<i></i>'.repeat(9)}</span><textarea id="hq" rows="1" aria-label="What do you want to buy?" placeholder="What do you want to buy কম দামে?"></textarea>
     <div class="abar"><span class="livep"><i></i>${SHOPN} shops live</span><span class="asp"></span><button type="button" class="amic" id="hmic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="asend" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form>
-   <p class="ahint" id="hhint" hidden></p></div></div>
+   <p class="ahint" id="hhint" hidden></p><a class="kscroll" href="#" data-down><i></i>Scroll for more</a></div></div>
    <form class="mbar" id="msf"><input id="mq" placeholder="Type what you want…" aria-label="Type what you want"><button type="button" class="amic big" id="mmic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form></section>
-  <section class="band ksec"><div class="wrap"><div class="sec"><div><h2>Which shop is cheapest, by category</h2><p class="mut">Star Tech against the market. % = how much more a shop charges than the cheapest, on average.</p></div></div>
+  <section class="band ksec shx"><div class="wrap"><div class="sec"><div><span class="fxtag">Shop vs shop</span><h2>Which shop is cheapest, by category</h2><p class="mut">Star Tech against the market. % = how much more a shop charges than the cheapest, on average.</p></div><div class="hxl"><span class="hx h0">★ Lowest</span><span class="hx h1">under 2%</span><span class="hx h2">2–4%</span><span class="hx h3">4%+</span></div></div>
    <div class="tcard"><div class="scroll"><table class="mtab"><thead><tr><th>Category</th><th>Best deal from</th>${MAIN.map(id=>`<th class="n ${id==='startech'?'st':''}">${esc(S[id].n)}</th>`).join('')}<th>Top brands</th><th class="n">From</th><th></th></tr></thead><tbody>
    ${SHOPCMP.filter(r=>r.shops>1).map(r=>`<tr><td><a class="mcat" href="#c-${r.c.id}"><span class="mci mpic">${icon(r.c.id)}${catPic(r.c.id)}</span><span><b>${esc(r.c.n)}</b><small class="mut">${r.n} items · ${r.shops} shop${r.shops>1?'s':''}</small></span></a></td>
     <td>${r.best?`<b>${esc(S[r.best.sid].n)}</b><small class="mut">${r.shops>1?`cheapest on ${r.best.k} of ${r.n}`:'only shop tracked'}</small>`:'—'}</td>${MAIN.map(id=>cell(r,id).replace('<td class="n','<td class="n'+(id==='startech'?' st':''))).join('')}
@@ -2114,7 +2146,7 @@ const goSearch=q=>{q=String(q||'').trim().slice(0,200);if(q)location.hash='s-'+e
 function listen(btn,cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!btn)return;
   if(!SR){btn.title='Voice search isn’t supported in this browser';btn.onclick=()=>{const h=$('#hhint');if(h){h.hidden=false;h.textContent='Voice search needs Chrome or Edge — please type instead.'}};return}
   btn.onclick=()=>{const r=new SR();r.lang=document.documentElement.lang==='bn'?'bn-BD':'en-US';r.interimResults=false;btn.classList.add('on');r.onresult=e=>cb(e.results[0][0].transcript);r.onend=()=>btn.classList.remove('on');r.onerror=()=>btn.classList.remove('on');try{r.start()}catch(e){btn.classList.remove('on')}}}
-function homeWire(){heroCarousel();catSlider();deskWire();const hq=$('#hq'),hint=$('#hhint');if(!hq)return;
+function homeWire(){heroCarousel();{const mb=$('#msf'),ab=$('#hsf');if(mb&&ab&&'IntersectionObserver' in window){mb.classList.add('away');const o=new IntersectionObserver(es=>es.forEach(x=>mb.classList.toggle('away',x.isIntersecting)));o.observe(ab)}}catSlider();deskWire();const sd=app.querySelector('[data-down]');if(sd)sd.onclick=e=>{e.preventDefault();app.querySelector('.shx')?.scrollIntoView({behavior:RM?'auto':'smooth'})};const hq=$('#hq'),hint=$('#hhint');if(!hq)return;
   $('#hsf').onsubmit=e=>{e.preventDefault();goSearch(hq.value)};
   hq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();goSearch(hq.value)}};
   app.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>goSearch(b.dataset.hq));
