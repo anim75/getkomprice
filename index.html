@@ -944,6 +944,7 @@ body[data-r=home] .hbar .sbox,body[data-r=s] .hbar .sbox{display:none}
 @media(prefers-reduced-motion:reduce){.fxa,.fxh-in h1 em,.fxk i,.b3x,.rk-b i{animation:none!important}.rv{opacity:1;transform:none;transition:none}.fxb::after{display:none}}
 .fxh{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}.fxh .wrap{max-width:1240px;margin:0 auto}
 .fxtag{align-self:flex-start}.win .fxtag.y{background:#ffd33c;color:#131119}.lgrid{align-items:start}
+@media(max-width:640px){.hcar{aspect-ratio:2/1!important}.hc-slide img{object-position:left center}}
 /* getkomprice brand logo */
 .logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
 .logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -1412,7 +1413,7 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
   document.title=catalog?'All products — getkomprice':cat?`${cat.n} price in Bangladesh — getkomprice`:'getkomprice — compare gadget prices in Bangladesh';
   const TOPD=[...PRODUCTS].filter(p=>inStock(p).length>=2).sort((a,b)=>(drop7(b)-drop7(a))||((highest(b)-lowest(b))/highest(b)-(highest(a)-lowest(a))/highest(a))).slice(0,8);
   const bc=(id,big)=>{const c=C[id],L=PRODUCTS.filter(p=>p.cat===id);return `<a class="bcard g-${id} ${big||''}" href="#c-${id}">${icon(id)}${catImg(id)}<span class="barrow" aria-hidden="true">↗</span><span class="btx"><b>${esc(c.n)}</b><small>From ${tk(Math.min(...L.map(lowest)))}</small></span></a>`};
-  const SLIDES=[['tech','#products','সবকিছুর আসল দাম এক ক্লিকেই জানুন — bikes, phones, home appliances, laptops'],['buffet','#buffet','বেস্ট বুফে ডিল — compare restaurant buffet deals'],['loans','#money','সবচেয়ে কম সুদে সেরা ব্যাংক লোন — compare bank loan rates'],['data','#telco','সেরা ডাটা প্যাক ও সিম অফার তুলনা — GP, Robi, Airtel, Banglalink, Teletalk'],['food','#offers','অর্ডার আগে সেরা কুপন নিন — food delivery promo codes'],['home','#c-kitchen','ঘর ও কিচেনে সাশ্রয়ী সেরা ডিল — home and kitchen appliances'],['cameras','#c-cameras','ছবির গিয়ারে আসল কম দাম — cameras, lenses and accessories']];
+  const SLIDES=[['tech','#products','সবকিছুর আসল দাম এক ক্লিকেই জানুন — bikes, phones, home appliances, laptops'],['food','#offers','অর্ডার আগে সেরা কুপন নিন — foodpanda and Foodi promo codes'],['data','#telco','সেরা ডাটা প্যাক ও সিম অফার তুলনা — GP, Robi, Airtel, Banglalink, Teletalk'],['buffet','#buffet','বেস্ট বুফে ডিল — খাবার আগে দাম যাচাই'],['best','#products','সবচেয়ে কম দামে বেস্ট প্রোডাক্ট — gadgets, AC, laptops, earbuds'],['loans','#money','সবচেয়ে কম সুদে সেরা ব্যাংক লোন — compare bank loan rates'],['cameras','#c-cameras','ছবির গিয়ারে আসল কম দাম — cameras, lenses, accessories']];
   const MAIN=['startech','ryans','pickaboo','daraz','techland','transcom'].filter(id=>S[id]);
   const SHOPCMP=CATS.filter(c=>PRODUCTS.some(p=>p.cat===c.id)).map(c=>{const L=PRODUCTS.filter(p=>p.cat===c.id);const idx={},win={};
     for(const p of L){const lo=lowest(p);for(const l of inStock(p)){const v=lp(p,l)/lo-1;(idx[l.sid]=idx[l.sid]||[]).push(v)}const ch=cheapest(p).sid;win[ch]=(win[ch]||0)+1}
@@ -1422,7 +1423,7 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
   const cell=(r,id)=>{const v=r.avg[id];if(v==null)return '<td class="n mut">—</td>';if(r.shops<2)return '<td class="n"><span class="only">Only shop tracked</span></td>';return v<0.005?'<td class="n"><span class="bdg b-y">Lowest</span></td>':`<td class="n">+${(v*100).toFixed(1)}%</td>`};
   app.innerHTML=`${!full?'':`<section class="kh"><div class="kwrap">
    <div class="hcar" id="hcar" aria-roledescription="carousel" aria-label="Featured">
-    <div class="hc-track">${SLIDES.map(([k,href,alt],i)=>`<a class="hc-slide${i?'':' on'}" href="${href}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" ${i?'aria-hidden="true" tabindex="-1"':''}><picture><source media="(max-width:640px)" srcset="banners/${k}-m.jpg"><img src="banners/${k}-w.jpg" alt="${esc(alt)}" width="1530" height="380" ${i?'loading="lazy"':'fetchpriority="high"'}></picture></a>`).join('')}</div>
+    <div class="hc-track">${SLIDES.map(([k,href,alt],i)=>`<a class="hc-slide${i?'':' on'}" href="${href}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" ${i?'aria-hidden="true" tabindex="-1"':''}><picture><img src="banners/${k}-w.jpg" alt="${esc(alt)}" width="1530" height="380" ${i?'loading="lazy"':'fetchpriority="high"'}></picture></a>`).join('')}</div>
     <div class="hc-dots" role="tablist">${SLIDES.map((s,i)=>`<button type="button" role="tab" aria-label="Banner ${i+1}" aria-selected="${!i}" data-i="${i}"><i></i></button>`).join('')}</div></div>
    <div class="kask"><h1 class="ahh"><span data-i="h1">What do you want to buy</span> <mark>কম দামে</mark>?</h1>
    <form class="abox gem" id="hsf"><span class="glit" aria-hidden="true">${'<i></i>'.repeat(9)}</span><textarea id="hq" rows="1" aria-label="What do you want to buy?" placeholder="What do you want to buy কম দামে?"></textarea>
