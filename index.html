@@ -744,7 +744,7 @@ body[data-r=home] .hbar .sbox,body[data-r=s] .hbar .sbox{display:none}
 .hc-slide img{object-fit:cover;object-position:center}
 .kask{width:min(1240px,calc(100% - 32px))!important;min-width:0!important;margin:14px auto 0!important}
 @property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
-.abox.gem{position:relative;border:2px solid transparent!important;background:linear-gradient(var(--gemb),var(--gemb)) padding-box,conic-gradient(from var(--ga),#4285f4,#9b72cb,#d96570,#ffd33c,#3b5bff,#4285f4) border-box!important;animation:gspin 4s linear infinite;box-shadow:none!important;isolation:isolate}
+.abox.gem{position:relative;border:2px solid transparent!important;background:linear-gradient(var(--gemb),var(--gemb)) padding-box,conic-gradient(from var(--ga),#4285f4,#9b72cb,#d96570,#ffd33c,#3b5bff,#4285f4) border-box!important;animation:gspin 4s linear infinite;box-shadow:none!important}
 .abox.gem::before{content:"";position:absolute;inset:-6px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--ga),#4285f4,#9b72cb,#d96570,#ffd33c,#3b5bff,#4285f4);filter:blur(16px);opacity:.38;animation:gspin 4s linear infinite,gbreathe 3s ease-in-out infinite}
 .abox.gem:focus-within::before{opacity:.6}
 @keyframes gspin{to{--ga:360deg}}@keyframes gbreathe{50%{opacity:.18}}
@@ -813,6 +813,14 @@ body[data-r=home] .hbar .sbox,body[data-r=s] .hbar .sbox{display:none}
 @media(max-width:760px){.dspot{grid-template-columns:1fr}.ds-pic{max-width:220px;width:60%}.dstats{width:100%}.dstats span{flex:1}}
 @media(prefers-reduced-motion:reduce){.abox.gem,.abox.gem::before,.mbar input,.neo,.glit i,.dspot::after,.dc,.dspot,.dpane.on{animation:none!important}.glit{display:none}}
 @media(max-width:760px){.kask .abox.gem{display:none!important}.kask{padding:0 16px}.kask .ahh{font-size:21px;margin:0}}
+
+/* v7: 1530x380 banner strip that fades into the page */
+.hcar{height:auto!important;aspect-ratio:1530/380!important;overflow:hidden}
+.hcar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg))}
+.hcar::before{content:"";position:absolute;left:0;right:0;top:0;height:10%;z-index:2;pointer-events:none;background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--bg) 35%,transparent))}
+.hc-dots{z-index:3!important;bottom:10px}
+.kask{margin-top:-6px!important;position:relative;z-index:4}
+@media(max-width:640px){.hcar{aspect-ratio:16/9!important}.hcar::after{height:30%}}
 /* getkomprice brand logo */
 .logo{gap:8px}.logo .lgi{width:1.25em;height:1.25em;flex:none}
 .logo .lgw{font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -1289,7 +1297,7 @@ function home(catId,catalog){const cat=catId&&C[catId];st.cat=cat?catId:'';const
   const cell=(r,id)=>{const v=r.avg[id];if(v==null)return '<td class="n mut">—</td>';if(r.shops<2)return '<td class="n"><span class="only">Only shop tracked</span></td>';return v<0.005?'<td class="n"><span class="bdg b-y">Lowest</span></td>':`<td class="n">+${(v*100).toFixed(1)}%</td>`};
   app.innerHTML=`${!full?'':`<section class="kh"><div class="kwrap">
    <div class="hcar" id="hcar" aria-roledescription="carousel" aria-label="Featured">
-    <div class="hc-track">${SLIDES.map(([k,href,alt],i)=>`<a class="hc-slide${i?'':' on'}" href="${href}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" ${i?'aria-hidden="true" tabindex="-1"':''}><picture><source media="(max-width:640px)" srcset="banners/${k}-m.jpg"><img src="banners/${k}.jpg" alt="${esc(alt)}" width="1344" height="756" ${i?'loading="lazy"':'fetchpriority="high"'}></picture></a>`).join('')}</div>
+    <div class="hc-track">${SLIDES.map(([k,href,alt],i)=>`<a class="hc-slide${i?'':' on'}" href="${href}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" ${i?'aria-hidden="true" tabindex="-1"':''}><picture><source media="(max-width:640px)" srcset="banners/${k}-m.jpg"><img src="banners/${k}-w.jpg" alt="${esc(alt)}" width="1530" height="380" ${i?'loading="lazy"':'fetchpriority="high"'}></picture></a>`).join('')}</div>
     <div class="hc-dots" role="tablist">${SLIDES.map((s,i)=>`<button type="button" role="tab" aria-label="Banner ${i+1}" aria-selected="${!i}" data-i="${i}"><i></i></button>`).join('')}</div></div>
    <div class="kask"><h1 class="ahh"><span data-i="h1">What do you want to buy</span> <mark>কম দামে</mark>?</h1>
    <form class="abox gem" id="hsf"><span class="glit" aria-hidden="true">${'<i></i>'.repeat(9)}</span><textarea id="hq" rows="1" aria-label="What do you want to buy?" placeholder="What do you want to buy কম দামে?"></textarea>
